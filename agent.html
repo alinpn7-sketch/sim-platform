@@ -3,27 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameDADDY - Login</title>
+  <title>GameDADDY - Agent & Affiliate Portal</title>
   <style>
     :root {
       --bg: #eceef1;
+      --surface: #ffffff;
+      --surface-2: #f5f7f9;
       --topbar: #1f242c;
       --input-bg: #ffffff;
       --input-border: #cfd5dd;
       --text: #22272e;
-      --muted: #8a939e;
+      --muted: #6c757d;
+      --border: #d8dee4;
       --btn-bg: #1e6b58;
       --btn-hover: #175546;
       --footer-text: #4a525d;
+      --danger: #dc2626;
+      --success: #198754;
     }
 
     body.dark {
       --bg: #13171d;
+      --surface: #1b212b;
+      --surface-2: #151a22;
       --topbar: #0e1116;
       --input-bg: #1c222b;
       --input-border: #303946;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --border: #2c3545;
       --btn-bg: #237a64;
       --btn-hover: #1b604f;
       --footer-text: #9aa5b4;
@@ -47,13 +55,32 @@
     .topbar {
       background: var(--topbar);
       color: #ffffff;
-      padding: 10px 14px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      position: relative;
-      z-index: 20;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 16px;
+      line-height: 1.1;
+      cursor: pointer;
     }
 
     .brand {
@@ -61,6 +88,7 @@
       align-items: center;
       gap: 7px;
       user-select: none;
+      cursor: pointer;
     }
 
     .brand-icon {
@@ -73,6 +101,7 @@
       place-items: center;
       font-weight: 900;
       font-size: 13px;
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -83,26 +112,64 @@
 
     .brand-top {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       color: #4ade80;
     }
 
     .brand-bottom {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
+      color: #ffffff;
+    }
+
+    .topbar-wallet {
+      line-height: 1.15;
+      text-align: start;
+    }
+
+    .wallet-curr {
+      font-size: 10px;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    .wallet-amount {
+      font-size: 12px;
+      font-weight: 800;
       color: #ffffff;
     }
 
     .topbar-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       position: relative;
+      flex-shrink: 0;
+    }
+
+    .account-box {
+      line-height: 1.15;
+      text-align: end;
+    }
+
+    .account-user {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-tag {
+      font-size: 10px;
+      color: #94a3b8;
     }
 
     /* Theme Switch */
     .theme-switch {
-      width: 44px;
+      width: 42px;
       height: 22px;
       border-radius: 999px;
       background: #9ca3af;
@@ -133,7 +200,7 @@
     }
 
     body.dark .theme-knob {
-      transform: translateX(22px);
+      transform: translateX(20px);
     }
 
     /* Language Selector */
@@ -142,13 +209,13 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 4px;
-      padding: 4px 8px;
-      font-size: 12px;
+      padding: 4px 7px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .lang-menu {
@@ -162,7 +229,7 @@
       border-radius: 6px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
       padding: 6px 0;
-      z-index: 50;
+      z-index: 60;
       text-align: start;
     }
 
@@ -189,7 +256,103 @@
       background: #f1f5f9;
     }
 
-    /* Main Login Area */
+    /* Sidebar Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: -310px;
+      width: 300px;
+      max-width: 86vw;
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      z-index: 55;
+      overflow-y: auto;
+      transition: inset-inline-start 0.22s ease;
+      padding-bottom: 24px;
+    }
+
+    .drawer.open {
+      inset-inline-start: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .nav-group-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: start;
+    }
+
+    .nav-group-btn.active {
+      background: var(--surface-2);
+    }
+
+    .nav-sub {
+      display: none;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-sub.open {
+      display: block;
+    }
+
+    .nav-sub-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 11px 28px;
+      font-size: 13px;
+      text-align: start;
+      cursor: pointer;
+      display: block;
+    }
+
+    .nav-sub-btn:hover {
+      background: rgba(30, 107, 88, 0.1);
+    }
+
+    /* Login Main */
     .login-main {
       flex: 1;
       display: flex;
@@ -204,7 +367,7 @@
     }
 
     .field {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .field-label {
@@ -216,7 +379,7 @@
     }
 
     .req {
-      color: #dc2626;
+      color: var(--danger);
       margin-inline-end: 3px;
     }
 
@@ -226,10 +389,11 @@
       align-items: center;
     }
 
-    .input-control {
+    .input-control,
+    .select-control {
       width: 100%;
       height: 40px;
-      padding: 8px 38px 8px 12px;
+      padding: 8px 36px 8px 12px;
       border: 1px solid var(--input-border);
       border-radius: 4px;
       background: var(--input-bg);
@@ -238,15 +402,20 @@
       outline: none;
     }
 
+    .select-control {
+      padding-inline-end: 12px;
+    }
+
     html[dir="rtl"] .input-control {
-      padding: 8px 12px 8px 38px;
+      padding: 8px 12px 8px 36px;
     }
 
     .input-control::placeholder {
       color: var(--muted);
     }
 
-    .input-control:focus {
+    .input-control:focus,
+    .select-control:focus {
       border-color: var(--btn-bg);
     }
 
@@ -255,21 +424,16 @@
       inset-inline-end: 8px;
       background: transparent;
       border: none;
-      color: #374151;
+      color: var(--text);
       cursor: pointer;
-      font-size: 15px;
+      font-size: 14px;
       padding: 4px;
-      line-height: 1;
-    }
-
-    body.dark .eye-btn {
-      color: #cbd5e1;
     }
 
     .submit-btn {
       width: 100%;
       height: 40px;
-      margin-top: 8px;
+      margin-top: 6px;
       border: none;
       border-radius: 4px;
       background: var(--btn-bg);
@@ -287,8 +451,190 @@
       margin-top: 10px;
       min-height: 18px;
       font-size: 13px;
-      color: #dc2626;
+      color: var(--danger);
       text-align: center;
+    }
+
+    .status-msg.ok {
+      color: var(--success);
+    }
+
+    /* Dashboard Container */
+    .dash-container {
+      display: none;
+      flex: 1;
+      padding: 14px 14px 74px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary-sm {
+      background: var(--btn-bg);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .stat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--btn-bg);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      white-space: nowrap;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-card {
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .check-row input {
+      width: auto;
+      margin: 0;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--topbar);
+      color: #ffffff;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      z-index: 40;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bottom-nav.open {
+      display: grid;
+    }
+
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 8px 4px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .bnav-btn span:first-child {
+      font-size: 15px;
     }
 
     /* Footer */
@@ -300,19 +646,36 @@
       font-size: 11px;
       color: var(--footer-text);
     }
+
+    .dash-container .footer {
+      padding-inline: 0;
+    }
   </style>
 </head>
 <body>
+  <!-- Top Bar -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-icon">G</div>
-      <div class="brand-text">
-        <span class="brand-top">Game</span>
-        <span class="brand-bottom">DADDY</span>
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" style="display:none;">☰</button>
+      <div class="brand" id="brandHome">
+        <div class="brand-icon">G</div>
+        <div class="brand-text">
+          <span class="brand-top">Game</span>
+          <span class="brand-bottom">DADDY</span>
+        </div>
+      </div>
+      <div class="topbar-wallet" id="topWallet" style="display:none;">
+        <div class="wallet-curr">LBP</div>
+        <div class="wallet-amount" id="walletAmount">8,992,948,000.00</div>
       </div>
     </div>
 
     <div class="topbar-controls">
+      <div class="account-box" id="topAccount" style="display:none;">
+        <div class="account-user" id="topUsername">Agent</div>
+        <div class="account-tag" id="topRole">skin</div>
+      </div>
+
       <button type="button" class="theme-switch" id="themeBtn" aria-label="Theme">
         <span class="theme-knob" id="themeKnob">☀</span>
       </button>
@@ -333,171 +696,64 @@
     </div>
   </header>
 
-  <main class="login-main">
-    <form class="login-box" id="loginForm">
-      <div class="field">
-        <label class="field-label" for="username">
-          <span class="req">*</span><span id="lblUser">Username</span>
-        </label>
-        <div class="input-wrap">
-          <input
-            type="text"
-            id="username"
-            class="input-control"
-            placeholder="Username"
-            autocomplete="username"
-          />
-        </div>
-      </div>
+  <!-- Sidebar Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawerMenu" aria-label="Sidebar Menu">
+    <div class="drawer-header">
+      <span id="menuTitle">Menu</span>
+      <button type="button" class="close-btn" id="closeDrawer">✕</button>
+    </div>
 
-      <div class="field">
-        <label class="field-label" for="password">
-          <span class="req">*</span><span id="lblPass">Password</span>
-        </label>
-        <div class="input-wrap">
-          <input
-            type="password"
-            id="password"
-            class="input-control"
-            placeholder="Password"
-            autocomplete="current-password"
-          />
-          <button type="button" class="eye-btn" id="togglePass" aria-label="Show Password">🚫</button>
-        </div>
-      </div>
+    <button type="button" class="nav-group-btn" data-section="dashboard">
+      <span id="navHome">🏠 Home</span>
+      <span>⌄</span>
+    </button>
 
-      <button type="submit" class="submit-btn" id="submitBtn">Sign in</button>
-      <div class="status-msg" id="statusMsg"></div>
-    </form>
-  </main>
+    <button type="button" class="nav-group-btn" data-section="reports">
+      <span id="navReports">📄 Reports</span>
+      <span>⌄</span>
+    </button>
 
-  <footer class="footer">
-    <span>© 2025 GameDaddy</span>
-    <span>Version 5aaa0e0</span>
-  </footer>
+    <button type="button" class="nav-group-btn" data-toggle="financeSub">
+      <span id="navFinance">🏛 Finance</span>
+      <span>⌃</span>
+    </button>
+    <div class="nav-sub open" id="financeSub">
+      <button type="button" class="nav-sub-btn" data-section="statements">Statements Summary</button>
+      <button type="button" class="nav-sub-btn" data-section="psp">PSP Financial</button>
+      <button type="button" class="nav-sub-btn" data-section="banking">Player Banking</button>
+      <button type="button" class="nav-sub-btn" data-section="transfer">Cross Level Transfer</button>
+    </div>
 
-  <script>
-    const translations = {
-      en: {
-        dir: 'ltr',
-        flag: '🇺🇸',
-        code: 'EN',
-        user: 'Username',
-        pass: 'Password',
-        signIn: 'Sign in',
-        errMissing: 'Please enter username and password.'
-      },
-      ar: {
-        dir: 'rtl',
-        flag: '🇸🇦',
-        code: 'AR',
-        user: 'اسم المستخدم',
-        pass: 'كلمة المرور',
-        signIn: 'تسجيل الدخول',
-        errMissing: 'يرجى إدخال اسم المستخدم وكلمة المرور.'
-      },
-      pt: {
-        dir: 'ltr',
-        flag: '🇧🇷',
-        code: 'PT',
-        user: 'Usuário',
-        pass: 'Senha',
-        signIn: 'Entrar',
-        errMissing: 'Digite o usuário e a senha.'
-      },
-      es: {
-        dir: 'ltr',
-        flag: '🇪🇸',
-        code: 'ES',
-        user: 'Usuario',
-        pass: 'Contraseña',
-        signIn: 'Iniciar sesión',
-        errMissing: 'Ingresa usuario y contraseña.'
-      },
-      fr: {
-        dir: 'ltr',
-        flag: '🇫🇷',
-        code: 'FR',
-        user: 'Nom d’utilisateur',
-        pass: 'Mot de passe',
-        signIn: 'Connexion',
-        errMissing: 'Veuillez saisir l’identifiant et le mot de passe.'
-      },
-      it: {
-        dir: 'ltr',
-        flag: '🇮🇹',
-        code: 'IT',
-        user: 'Nome utente',
-        pass: 'Password',
-        signIn: 'Accedi',
-        errMissing: 'Inserisci nome utente e password.'
-      }
-    };
+    <button type="button" class="nav-group-btn" data-section="analytics">
+      <span id="navAnalytics">📈 Analytics</span>
+      <span>⌄</span>
+    </button>
 
-    const langBtn = document.getElementById('langBtn');
-    const langMenu = document.getElementById('langMenu');
-    const themeBtn = document.getElementById('themeBtn');
-    const themeKnob = document.getElementById('themeKnob');
-    const togglePass = document.getElementById('togglePass');
-    const passwordInput = document.getElementById('password');
-    const usernameInput = document.getElementById('username');
-    const loginForm = document.getElementById('loginForm');
-    const statusMsg = document.getElementById('statusMsg');
+    <button type="button" class="nav-group-btn active" data-toggle="accountSub">
+      <span id="navNewAccount">👤+ New Account</span>
+      <span>⌃</span>
+    </button>
+    <div class="nav-sub open" id="accountSub">
+      <button type="button" class="nav-sub-btn" data-section="newPlayer">New Player</button>
+      <button type="button" class="nav-sub-btn" data-section="newAffiliate">New Affiliate</button>
+    </div>
 
-    function applyLanguage(code) {
-      const t = translations[code] || translations.en;
-      document.documentElement.lang = code;
-      document.documentElement.dir = t.dir;
-      document.getElementById('langFlag').textContent = t.flag;
-      document.getElementById('langCode').textContent = t.code;
-      document.getElementById('lblUser').textContent = t.user;
-      document.getElementById('lblPass').textContent = t.pass;
-      document.getElementById('submitBtn').textContent = t.signIn;
-      usernameInput.placeholder = t.user;
-      passwordInput.placeholder = t.pass;
-      statusMsg.textContent = '';
-    }
+    <button type="button" class="nav-group-btn" data-section="content">
+      <span>🧩 Game Content Manager</span>
+      <span>⌄</span>
+    </button>
 
-    langBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = langMenu.classList.toggle('open');
-      langBtn.setAttribute('aria-expanded', String(isOpen));
-    });
+    <button type="button" class="nav-group-btn" data-section="limits">
+      <span>⏱ Bet Limits</span>
+      <span></span>
+    </button>
 
-    document.querySelectorAll('.lang-item').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyLanguage(btn.dataset.lang);
-        langMenu.classList.remove('open');
-        langBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+    <button type="button" class="nav-group-btn" id="logoutBtn" style="color: var(--danger);">
+      <span id="navLogout">↩ Sign Out</span>
+      <span></span>
+    </button>
+  </aside>
 
-    document.addEventListener('click', () => {
-      langMenu.classList.remove('open');
-      langBtn.setAttribute('aria-expanded', 'false');
-    });
-
-    themeBtn.addEventListener('click', () => {
-      const dark = document.body.classList.toggle('dark');
-      themeKnob.textContent = dark ? '☾' : '☀';
-    });
-
-    togglePass.addEventListener('click', () => {
-      const hidden = passwordInput.type === 'password';
-      passwordInput.type = hidden ? 'text' : 'password';
-      togglePass.textContent = hidden ? '👁' : '🚫';
-    });
-
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const lang = document.documentElement.lang || 'en';
-      const t = translations[lang] || translations.en;
-      if (!usernameInput.value.trim() || !passwordInput.value.trim()) {
-        statusMsg.textContent = t.errMissing;
-        return;
-      }
-      statusMsg.textContent = '';
-    });
-  </script>
-</body>
-</html>
+  <!-- Login View -->
+  <main class="
