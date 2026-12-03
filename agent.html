@@ -23,12 +23,10 @@
       --bg: #12161c;
       --surface: #1b212b;
       --surface-2: #141922;
-      --topbar: #0e1218;
-      --primary: #22846a;
-      --primary-hover: #1a6954;
+      --topbar: #0e1116;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --border: #2c3545;
+      --border: #2a3342;
     }
 
     * {
@@ -135,14 +133,250 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       display: grid;
       place-items: center;
       font-size: 14px;
       cursor: pointer;
       background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
     }
 
     /* Login Screen */
     .login-wrap {
-      min-height: calc(100vh
+      min-height: calc(100vh - 60px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--danger);
+      min-height: 18px;
+    }
+
+    .msg.ok {
+      color: var(--success);
+    }
+
+    /* Dashboard */
+    .dash-wrap {
+      max-width: 920px;
+      margin: 20px auto;
+      padding: 0 16px;
+      display: none;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="themeBtn" title="Toggle Theme">🌓</button>
+      <div class="brand">
+        <span class="brand-main">GameDADDY</span>
+        <span class="brand-sub">Agent Portal</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="wallet-box">
+        <div class="wallet-curr">USD</div>
+        <div class="wallet-bal" id="topBalance">0.00</div>
+      </div>
+      <div class="account-meta">
+        <div class="account-name" id="topUser">Agent</div>
+        <div class="account-role">Affiliate</div>
+      </div>
+      <div class="icon-badge" id="lockBtn" title="Lock">🔒</div>
+    </div>
+  </header>
+
+  <!-- Login View -->
+  <section class="login-wrap" id="loginView">
+    <div class="card">
+      <h2>Agent & Affiliate Login</h2>
+      <p class="muted">Sign in to access your GameDADDY dashboard.</p>
+      <form id="loginForm">
+        <label for="agentPass">Agent Password</label>
+        <input type="password" id="agentPass" placeholder="Enter agent password" required />
+        <button type="submit" class="btn">Sign In</button>
+        <button type="button" class="btn btn-secondary" id="demoEnterBtn">Open Preview Dashboard</button>
+        <div class="msg" id="loginMsg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dashboard View -->
+  <main class="dash-wrap" id="dashView">
+    <div class="grid-3">
+      <div class="stat-card">
+        <div class="stat-label">Available Balance</div>
+        <div class="stat-val" id="dashBalance">$0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Players</div>
+        <div class="stat-val" id="dashPlayers">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Server Status</div>
+        <div class="stat-val" id="dashStatus" style="color: var(--success);">Connected</div>
+      </div>
+    </div>
+
+    <div class="card" style="max-width: 100%;">
+      <h2>Quick Actions</h2>
+      <p class="muted">Dashboard loaded successfully on Render.</p>
+      <button type="button" class="btn" id="logoutBtn" style="max-width: 220px;">Sign Out</button>
+    </div>
+  </main>
+
+  <script>
+    const loginView = document.getElementById('loginView');
+    const dashView = document.getElementById('dashView');
+    const loginForm = document.getElementById('loginForm');
+    const loginMsg = document.getElementById('loginMsg');
+    const demoEnterBtn = document.getElementById('demoEnterBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const lockBtn = document.getElementById('lockBtn');
+
+    function showDashboard() {
+      loginView.style.display = 'none';
+      dashView.style.display = 'block';
+    }
+
+    function showLogin() {
+      dashView.style.display = 'none';
+      loginView.style.display = 'flex';
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('agentPass').value.trim();
+      if (!pass) {
+        loginMsg.textContent = 'Please enter password.';
+        return;
+      }
+      loginMsg.textContent = '';
+      showDashboard();
+    });
+
+    demoEnterBtn.addEventListener('click', () => {
+      showDashboard();
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      document.getElementById('agentPass').value = '';
+      showLogin();
+    });
+
+    lockBtn.addEventListener('click', () => {
+      showLogin();
+    });
+
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+    });
+
+    fetch('/health')
+      .then((r) => r.json())
+      .then((data) => {
+        const el = document.getElementById('dashStatus');
+        if (el && data && data.ok) {
+          el.textContent = 'Live';
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
