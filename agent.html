@@ -1,463 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agent Dashboard — Virtual Points Simulation</title>
+  <title>GameDADDY - Agent & Affiliate Portal</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #131b33;
-      --card-2: #192444;
-      --text: #eef2ff;
-      --muted: #9fb0d9;
-      --accent: #3b82f6;
-      --accent-2: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #eef0f3;
+      --surface: #ffffff;
+      --surface-2: #f7f8fa;
+      --topbar: #1f242d;
+      --primary: #1b6b56;
+      --primary-hover: #145443;
+      --text: #1e242b;
+      --muted: #6c757d;
+      --border: #d8dee4;
+      --danger: #dc3545;
+      --success: #198754;
     }
-    * { box-sizing: border-box; }
+
+    body.dark {
+      --bg: #12161c;
+      --surface: #1b212b;
+      --surface-2: #141922;
+      --topbar: #0e1218;
+      --primary: #22846a;
+      --primary-hover: #1a6954;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #2c3545;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      padding-bottom: 72px;
     }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-    header {
+
+    /* Top Bar */
+    .topbar {
+      background: var(--topbar);
+      color: #ffffff;
+      padding: 10px 14px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
     }
-    h1 { margin: 0; font-size: 1.4rem; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
-    .nav-links a {
-      color: var(--text);
-      text-decoration: none;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-    }
-    .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: #fff;
-      background: var(--accent);
-    }
-    button.green { background: var(--accent-2); }
-    button.secondary {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .row-inline {
+
+    .topbar-left {
       display: flex;
-      gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
+      gap: 10px;
     }
-    .row-inline input { margin-bottom: 0; flex: 1; min-width: 180px; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+
+    .menu-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 16px;
+      cursor: pointer;
     }
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
     }
-    .stat-label { font-size: 0.8rem; color: var(--muted); }
-    .stat-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; color: #60a5fa; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
+
+    .brand-main {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: #4ade80;
     }
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      display: none;
-      white-space: pre-wrap;
-    }
-    .status-msg.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-    .status-msg.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-    th { color: var(--muted); font-weight: 600; }
-    .table-wrap { overflow-x: auto; max-height: 380px; overflow-y: auto; }
-    .pill {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+
+    .brand-sub {
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .pill.PENDING { color: #fcd34d; background: rgba(245, 158, 11, 0.18); }
-    .pill.CLAIMED { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Agent Operations Dashboard</h1>
-        <div class="subtitle">Monitor 1,000 simulated players, claim codes, transactions, and adjust virtual balances</div>
-      </div>
-      <div class="nav-links">
-        <a href="/player">&larr; Open Player Portal</a>
-      </div>
-    </header>
-
-    <div class="card">
-      <h2>1. Agent Authentication</h2>
-      <label for="agentPasswordInput">Agent Password (matches AGENT_PASSWORD env var; default: admin123)</label>
-      <div class="row-inline">
-        <input id="agentPasswordInput" type="password" value="admin123" placeholder="Enter agent password" />
-        <button id="loadOverviewBtn" type="button">Load Overview</button>
-        <button id="refreshBtn" class="secondary" type="button">Refresh</button>
-      </div>
-      <div id="authMsg" class="status-msg"></div>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-label">Total Players</div>
-        <div id="statPlayers" class="stat-val">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Total Player Balance</div>
-        <div id="statBalance" class="stat-val">0.00</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Pending Claim Codes</div>
-        <div id="statPending" class="stat-val">0 (0.00)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Claimed Transfers</div>
-        <div id="statClaimed" class="stat-val">0 (0.00)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Total Transactions</div>
-        <div id="statTx" class="stat-val">0</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>2. Adjust Player Virtual Balance</h2>
-      <form id="adjustForm">
-        <div class="grid-2" style="margin-bottom: 0;">
-          <div>
-            <label for="adjPlayer">Player ID (1–1000) or Username</label>
-            <input id="adjPlayer" type="text" placeholder="player0001 or 1" required />
-
-            <label for="adjMode">Adjustment Mode</label>
-            <select id="adjMode">
-              <option value="ADD">ADD (Add points)</option>
-              <option value="SUBTRACT">SUBTRACT (Deduct points)</option>
-              <option value="SET">SET (Set exact balance)</option>
-            </select>
-          </div>
-          <div>
-            <label for="adjAmount">Amount</label>
-            <input id="adjAmount" type="number" step="0.01" min="0" placeholder="100.00" required />
-
-            <label for="adjReason">Reason / Note</label>
-            <input id="adjReason" type="text" maxlength="200" placeholder="Simulation top-up" />
-          </div>
-        </div>
-        <button class="green" type="submit">Apply Balance Adjustment</button>
-      </form>
-      <div id="adjustMsg" class="status-msg"></div>
-    </div>
-
-    <div class="grid-2" style="margin-bottom: 16px;">
-      <div class="card">
-        <h2>Recent Transfers / Claim Codes</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Code</th>
-                <th>Sender</th>
-                <th>Recipient</th>
-                <th>Amount</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody id="transfersBody">
-              <tr><td colspan="5" class="subtitle">Load overview to view transfers.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Recent Ledger Transactions</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Player</th>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>After</th>
-                <th>Ref</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerBody">
-              <tr><td colspan="5" class="subtitle">Load overview to view transactions.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Simulated Players Directory (1–1,000)</h2>
-      <label for="playerFilter">Filter by ID or username</label>
-      <input id="playerFilter" type="text" placeholder="Type e.g. player0042 or 42" />
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Username</th>
-              <th>Display Name</th>
-              <th>Balance</th>
-            </tr>
-          </thead>
-          <tbody id="playersBody">
-            <tr><td colspan="4" class="subtitle">Load overview to view players.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const agentPasswordInput = document.getElementById('agentPasswordInput');
-    const loadOverviewBtn = document.getElementById('loadOverviewBtn');
-    const refreshBtn = document.getElementById('refreshBtn');
-    const authMsg = document.getElementById('authMsg');
-
-    const statPlayers = document.getElementById('statPlayers');
-    const statBalance = document.getElementById('statBalance');
-    const statPending = document.getElementById('statPending');
-    const statClaimed = document.getElementById('statClaimed');
-    const statTx = document.getElementById('statTx');
-
-    const adjustForm = document.getElementById('adjustForm');
-    const adjPlayer = document.getElementById('adjPlayer');
-    const adjMode = document.getElementById('adjMode');
-    const adjAmount = document.getElementById('adjAmount');
-    const adjReason = document.getElementById('adjReason');
-    const adjustMsg = document.getElementById('adjustMsg');
-
-    const transfersBody = document.getElementById('transfersBody');
-    const ledgerBody = document.getElementById('ledgerBody');
-    const playersBody = document.getElementById('playersBody');
-    const playerFilter = document.getElementById('playerFilter');
-
-    let allPlayers = [];
-
-    function showMsg(el, text, isError = false) {
-      el.textContent = text;
-      el.className = 'status-msg ' + (isError ? 'err' : 'ok');
+      font-size: 12px;
+      color: #ffffff;
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: right;
     }
 
-    function renderPlayersTable() {
-      const q = (playerFilter.value || '').trim().toLowerCase();
-      const filtered = q
-        ? allPlayers.filter(p =>
-            String(p.id) === q ||
-            p.username.toLowerCase().includes(q) ||
-            p.display_name.toLowerCase().includes(q)
-          )
-        : allPlayers;
-
-      if (filtered.length === 0) {
-        playersBody.innerHTML = '<tr><td colspan="4" class="subtitle">No matching players.</td></tr>';
-        return;
-      }
-
-      playersBody.innerHTML = filtered.slice(0, 200).map(p => `
-        <tr>
-          <td>${p.id}</td>
-          <td>${escapeHtml(p.username)}</td>
-          <td>${escapeHtml(p.display_name)}</td>
-          <td>${p.balance}</td>
-        </tr>
-      `).join('');
+    .wallet-box {
+      font-size: 12px;
+      line-height: 1.25;
     }
 
-    async function loadOverview() {
-      const pw = agentPasswordInput.value;
-      authMsg.className = 'status-msg';
-      try {
-        const res = await fetch('/api/agent/overview', {
-          headers: { 'x-agent-password': pw }
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          showMsg(authMsg, data.error || 'Authentication failed.', true);
-          return;
-        }
-
-        const s = data.stats;
-        statPlayers.textContent = s.total_players;
-        statBalance.textContent = s.total_player_balance;
-        statPending.textContent = `${s.pending_transfers_count} (${s.pending_transfers_amount})`;
-        statClaimed.textContent = `${s.claimed_transfers_count} (${s.claimed_transfers_amount})`;
-        statTx.textContent = s.total_transactions;
-
-        allPlayers = data.players || [];
-        renderPlayersTable();
-
-        if (!data.transfers || data.transfers.length === 0) {
-          transfersBody.innerHTML = '<tr><td colspan="5" class="subtitle">No transfers yet.</td></tr>';
-        } else {
-          transfersBody.innerHTML = data.transfers.map(t => `
-            <tr>
-              <td><code>${escapeHtml(t.code)}</code></td>
-              <td>${escapeHtml(t.sender_username || ('#' + t.sender_player_id))}</td>
-              <td>${t.recipient_username ? escapeHtml(t.recipient_username) : '-'}</td>
-              <td>${t.amount}</td>
-              <td><span class="pill ${t.status}">${t.status}</span></td>
-            </tr>
-          `).join('');
-        }
-
-        if (!data.transactions || data.transactions.length === 0) {
-          ledgerBody.innerHTML = '<tr><td colspan="5" class="subtitle">No transactions yet.</td></tr>';
-        } else {
-          ledgerBody.innerHTML = data.transactions.map(tx => `
-            <tr>
-              <td>${escapeHtml(tx.username || ('#' + tx.player_id))}</td>
-              <td>${escapeHtml(tx.type)}</td>
-              <td>${tx.amount}</td>
-              <td>${tx.balance_after}</td>
-              <td>${tx.reference_code ? escapeHtml(tx.reference_code) : '-'}</td>
-            </tr>
-          `).join('');
-        }
-
-        showMsg(authMsg, 'Overview loaded successfully.');
-      } catch (err) {
-        showMsg(authMsg, 'Network error: ' + err.message, true);
-      }
+    .wallet-curr {
+      color: #cbd5e1;
+      font-weight: 600;
+      font-size: 11px;
     }
 
-    adjustForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      adjustMsg.className = 'status-msg';
-      try {
-        const res = await fetch('/api/agent/adjust-balance', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-agent-password': agentPasswordInput.value
-          },
-          body: JSON.stringify({
-            player: adjPlayer.value.trim(),
-            amount: adjAmount.value,
-            mode: adjMode.value,
-            reason: adjReason.value.trim()
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          showMsg(adjustMsg, data.error || 'Failed to update balance.', true);
-          return;
-        }
-        showMsg(
-          adjustMsg,
-          `Updated ${data.player.username}: ${data.player.balance_before} -> ${data.player.balance_after}`
-        );
-        adjAmount.value = '';
-        adjReason.value = '';
-        await loadOverview();
-      } catch (err) {
-        showMsg(adjustMsg, 'Network error: ' + err.message, true);
-      }
-    });
+    .wallet-bal {
+      font-weight: 800;
+      font-size: 13px;
+      color: #ffffff;
+    }
 
-    loadOverviewBtn.addEventListener('click', loadOverview);
-    refreshBtn.addEventListener('click', loadOverview);
-    playerFilter.addEventListener('input', renderPlayersTable);
-  </script>
-</body>
-</html>
+    .account-meta {
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .account-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .account-role {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .icon-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Login Screen */
+    .login-wrap {
+      min-height: calc(100vh
