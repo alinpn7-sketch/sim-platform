@@ -5,16 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GameDADDY - Agent & Affiliate Portal</title>
   <style>
-    :root {
-      --bg: #eceef1; --surface: #ffffff; --surface-2: #f5f7f9; --topbar: #1f242c;
-      --input-bg: #ffffff; --input-border: #cfd5dd; --text: #22272e; --muted: #6c757d;
-      --border: #d8dee4; --btn: #1e6b58; --btn-hover: #175546; --danger: #dc2626; --ok: #198754;
-    }
-    body.dark {
-      --bg: #13171d; --surface: #1b212b; --surface-2: #151a22; --topbar: #0e1116;
-      --input-bg: #1c222b; --input-border: #303946; --text: #f1f5f9; --muted: #94a3b8;
-      --border: #2c3545; --btn: #237a64; --btn-hover: #1b604f;
-    }
+    :root { --bg: #eceef1; --surface: #ffffff; --surface-2: #f5f7f9; --topbar: #1f242c; --input-bg: #ffffff; --input-border: #cfd5dd; --text: #22272e; --muted: #6c757d; --border: #d8dee4; --btn: #1e6b58; --btn-hover: #175546; --danger: #dc2626; --ok: #198754; }
+    body.dark { --bg: #13171d; --surface: #1b212b; --surface-2: #151a22; --topbar: #0e1116; --input-bg: #1c222b; --input-border: #303946; --text: #f1f5f9; --muted: #94a3b8; --border: #2c3545; --btn: #237a64; --btn-hover: #1b604f; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
     .topbar { background: var(--topbar); color: #fff; padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; z-index: 40; }
@@ -29,4 +21,349 @@
     .ctrl-wrap { display: flex; align-items: center; gap: 8px; position: relative; }
     .switch { width: 42px; height: 22px; border-radius: 999px; background: #9ca3af; border: none; padding: 2px; cursor: pointer; display: flex; align-items: center; }
     .knob { width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #1f2937; display: grid; place-items: center; font-size: 10px; transition: transform .2s; }
-    body.dark .switch { background: #3
+    body.dark .switch { background: #374151; }
+    body.dark .knob { transform: translateX(20px); }
+    .lang-btn { background: #14181f; color: #fff; border: 1px solid rgba(255,255,255,.22); border-radius: 4px; padding: 4px 7px; font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+    .lang-menu { display: none; position: absolute; top: calc(100% + 6px); inset-inline-end: 0; width: 170px; background: #fff; color: #1f2937; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,.22); padding: 6px 0; z-index: 60; }
+    .lang-menu.open { display: block; }
+    .lang-item { width: 100%; border: none; background: transparent; padding: 8px 12px; font-size: 13px; color: #1f2937; cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: start; }
+    .lang-item:hover { background: #f1f5f9; }
+    .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 50; }
+    .backdrop.open { display: block; }
+    .drawer { position: fixed; top: 0; bottom: 0; inset-inline-start: -300px; width: 290px; max-width: 85vw; background: var(--surface); border-inline-end: 1px solid var(--border); z-index: 55; overflow-y: auto; transition: inset-inline-start .2s; }
+    .drawer.open { inset-inline-start: 0; }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); font-weight: 700; }
+    .nav-btn { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--text); padding: 12px 16px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; cursor: pointer; text-align: start; }
+    .sub-box { display: none; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+    .sub-box.open { display: block; }
+    .sub-btn { width: 100%; background: transparent; border: none; color: var(--text); padding: 10px 28px; font-size: 13px; text-align: start; cursor: pointer; display: block; }
+    .login-main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 28px 18px; }
+    .login-box { width: 100%; max-width: 390px; }
+    .field { margin-bottom: 15px; }
+    .label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .req { color: var(--danger); margin-inline-end: 3px; }
+    .in-wrap { position: relative; display: flex; align-items: center; }
+    .control { width: 100%; height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--input-border); border-radius: 4px; background: var(--input-bg); color: var(--text); font-size: 14px; }
+    html[dir="rtl"] .control { padding: 8px 12px 8px 36px; }
+    .eye { position: absolute; inset-inline-end: 8px; background: transparent; border: none; color: var(--text); cursor: pointer; font-size: 14px; }
+    .btn { width: 100%; height: 40px; border: none; border-radius: 4px; background: var(--btn); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: var(--btn-hover); }
+    .msg { margin-top: 10px; min-height: 18px; font-size: 13px; color: var(--danger); text-align: center; }
+    .msg.ok { color: var(--ok); }
+    .dash { display: none; flex: 1; padding: 14px 14px 72px; max-width: 1100px; width: 100%; margin: 0 auto; }
+    .head-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .card, .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+    .num { font-size: 18px; font-weight: 800; color: var(--btn); margin-top: 8px; }
+    .form-card { max-width: 520px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: start; white-space: nowrap; }
+    .empty { text-align: center; padding: 22px 10px; color: var(--muted); }
+    .bnav { display: none; position: fixed; left: 0; right: 0; bottom: 0; background: var(--topbar); color: #fff; z-index: 40; grid-template-columns: repeat(4, 1fr); }
+    .bnav.open { display: grid; }
+    .bnav-btn { background: transparent; border: none; color: #e2e8f0; padding: 8px 4px; font-size: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .footer { padding: 10px 14px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="row">
+      <button type="button" class="icon-btn" id="menuBtn" style="display:none;">☰</button>
+      <div class="brand" id="brandHome">
+        <div class="brand-icon">G</div>
+        <div><span class="brand-top">Game</span><span class="brand-bottom">DADDY</span></div>
+      </div>
+      <div class="meta-col" id="topWallet" style="display:none;">
+        <div class="meta-sub">LBP</div>
+        <div id="walletAmt"><b>8,992,948,000.00</b></div>
+      </div>
+    </div>
+    <div class="ctrl-wrap">
+      <div class="meta-col" id="topAcc" style="display:none; text-align:end;">
+        <div id="topUser">Agent</div>
+        <div class="meta-sub">skin</div>
+      </div>
+      <button type="button" class="switch" id="themeBtn" aria-label="Theme"><span class="knob" id="themeKnob">☀</span></button>
+      <button type="button" class="lang-btn" id="langBtn"><span id="langFlag">🇺🇸</span><span id="langCode">EN</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button type="button" class="lang-item" data-lang="en">🇺🇸 English</button>
+        <button type="button" class="lang-item" data-lang="pt">🇧🇷 Portuguese</button>
+        <button type="button" class="lang-item" data-lang="es">🇪🇸 Spanish</button>
+        <button type="button" class="lang-item" data-lang="ar">🇸🇦 Arabic</button>
+        <button type="button" class="lang-item" data-lang="fr">🇫🇷 French</button>
+        <button type="button" class="lang-item" data-lang="it">🇮🇹 Italiano</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top"><span>Menu</span><button type="button" class="icon-btn" id="closeDrawer" style="color:var(--text);border-color:var(--border);">✕</button></div>
+    <button type="button" class="nav-btn" data-sec="dashboard"><span>🏠 Home</span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sec="reports"><span>📄 Reports</span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sub="finSub"><span>🏛 Finance</span><span>⌃</span></button>
+    <div class="sub-box open" id="finSub">
+      <button type="button" class="sub-btn" data-sec="statements">Statements Summary</button>
+      <button type="button" class="sub-btn" data-sec="psp">PSP Financial</button>
+      <button type="button" class="sub-btn" data-sec="banking">Player Banking</button>
+      <button type="button" class="sub-btn" data-sec="transfer">Cross Level Transfer</button>
+    </div>
+    <button type="button" class="nav-btn" data-sec="analytics"><span>📈 Analytics</span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sub="accSub"><span>👤+ New Account</span><span>⌃</span></button>
+    <div class="sub-box open" id="accSub">
+      <button type="button" class="sub-btn" data-sec="newPlayer">New Player</button>
+      <button type="button" class="sub-btn" data-sec="newAffiliate">New Affiliate</button>
+    </div>
+    <button type="button" class="nav-btn" data-sec="content"><span>🧩 Game Content Manager</span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sec="limits"><span>⏱ Bet Limits</span><span></span></button>
+    <button type="button" class="nav-btn" id="logoutBtn" style="color:var(--danger);"><span>↩ Sign Out</span><span></span></button>
+  </aside>
+
+  <main class="login-main" id="loginView">
+    <form class="login-box" id="loginForm">
+      <div class="field">
+        <label class="label" for="username"><span class="req">*</span><span id="lblUser">Username</span></label>
+        <div class="in-wrap"><input type="text" id="username" class="control" placeholder="Username" /></div>
+      </div>
+      <div class="field">
+        <label class="label" for="password"><span class="req">*</span><span id="lblPass">Password</span></label>
+        <div class="in-wrap">
+          <input type="password" id="password" class="control" placeholder="Password" />
+          <button type="button" class="eye" id="togglePass">🚫</button>
+        </div>
+      </div>
+      <button type="submit" class="btn" id="submitBtn">Sign in</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </main>
+
+  <section class="dash" id="dashView">
+    <div class="head-bar">
+      <h2 style="margin:0;" id="secTitle">General Dashboard</h2>
+      <div class="row">
+        <button type="button" class="icon-btn" style="color:var(--text);border-color:var(--border);" id="filterBtn">▽ Filters</button>
+        <button type="button" class="btn" style="width:auto;height:auto;padding:7px 14px;" id="acceptBtn">Accept</button>
+      </div>
+    </div>
+
+    <div id="v-dashboard">
+      <div class="grid">
+        <div class="card"><div>👤+ New Players</div><div class="num" id="sNew">0</div></div>
+        <div class="card"><div>👛 Players Balance</div><div class="num" id="sBal">0.00</div></div>
+        <div class="card"><div>👤 Active Players</div><div class="num" id="sAct">0</div></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px;">Game Reports</h3>
+        <div class="table-wrap"><table><thead><tr><th>Currency</th><th>W/L</th><th>Bet Total</th><th>Win Total</th></tr></thead><tbody id="repBody"><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px;">First Time Statements</h3>
+        <div class="table-wrap"><table><thead><tr><th>Type</th><th>Amount</th><th>Sub Type</th><th>Count</th></tr></thead><tbody><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="v-account" style="display:none;">
+      <form class="form-card" id="accForm">
+        <h3 style="margin:0 0 12px;" id="accTitle">New Player</h3>
+        <div class="field"><label class="label"><span class="req">*</span>Username</label><input type="text" id="aUser" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Password</label><input type="password" id="aPass1" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Password Repeat</label><input type="password" id="aPass2" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Parent Id</label><input type="text" id="aParent" class="control" value="2874198" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Currencies</label><select id="aCurr" class="control"><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
+        <div class="field" id="roleBox" style="display:none;"><label class="label">Roles And Permissions</label><select id="aRole" class="control"><option value="Agent" selected>Agent</option><option value="Super Agent">Super Agent</option><option value="Affiliate">Affiliate</option></select></div>
+        <label class="row" style="margin-bottom:14px;font-size:13px;"><input type="checkbox" id="optChk" /><span>Show Optional Fields</span></label>
+        <div class="field" id="optBox" style="display:none;"><label class="label">Note</label><input type="text" id="aNote" class="control" /></div>
+        <button type="submit" class="btn">Save</button>
+        <div class="msg" id="accMsg"></div>
+      </form>
+      <div class="panel" style="margin-top:14px;"><div class="table-wrap"><table><thead><tr><th>Type</th><th>Username</th><th>Parent Id</th><th>Currency</th><th>Role</th></tr></thead><tbody id="accBody"><tr><td colspan="5" class="empty">No accounts yet</td></tr></tbody></table></div></div>
+    </div>
+
+    <div id="v-finance" style="display:none;">
+      <form class="form-card" id="finForm">
+        <h3 style="margin:0 0 12px;" id="finTitle">Player Banking</h3>
+        <div class="field"><label class="label"><span class="req">*</span>Account / Player</label><input type="text" id="fTarget" class="control" required /></div>
+        <div class="field"><label class="label">Action</label><select id="fAct" class="control"><option value="Deposit">Deposit</option><option value="Withdraw">Withdraw</option><option value="Cross Level Transfer">Cross Level Transfer</option></select></div>
+        <div class="field"><label class="label"><span class="req">*</span>Amount (LBP)</label><input type="number" id="fAmt" class="control" min="1" required /></div>
+        <button type="submit" class="btn">Submit</button>
+        <div class="msg" id="finMsg"></div>
+      </form>
+      <div class="panel" style="margin-top:14px;"><div class="table-wrap"><table><thead><tr><th>Action</th><th>Account</th><th>Amount</th><th>Currency</th></tr></thead><tbody id="finBody"><tr><td colspan="4" class="empty">No transactions yet</td></tr></tbody></table></div></div>
+    </div>
+
+    <footer class="footer" style="padding-inline:0;"><span>© 2025 GameDaddy</span><span>Version 5aaa0e0</span></footer>
+  </section>
+
+  <nav class="bnav" id="bnav">
+    <button type="button" class="bnav-btn" data-sec="newPlayer"><span>👤+</span><span>New Player</span></button>
+    <button type="button" class="bnav-btn" data-sec="banking"><span>💳</span><span>Player Banking</span></button>
+    <button type="button" class="bnav-btn" data-sec="transfer"><span>⇄</span><span>Account Transf...</span></button>
+    <button type="button" class="bnav-btn" id="moreBtn"><span>•••</span><span>More</span></button>
+  </nav>
+
+  <footer class="footer" id="loginFooter"><span>© 2025 GameDaddy</span><span>Version 5aaa0e0</span></footer>
+  <script>
+    const tr = {
+      en: { dir: 'ltr', flag: '🇺🇸', code: 'EN', user: 'Username', pass: 'Password', sign: 'Sign in', err: 'Enter username and password.', dash: 'General Dashboard' },
+      ar: { dir: 'rtl', flag: '🇸🇦', code: 'AR', user: 'اسم المستخدم', pass: 'كلمة المرور', sign: 'تسجيل الدخول', err: 'أدخل اسم المستخدم وكلمة المرور.', dash: 'لوحة التحكم العامة' },
+      pt: { dir: 'ltr', flag: '🇧🇷', code: 'PT', user: 'Usuário', pass: 'Senha', sign: 'Entrar', err: 'Digite usuário e senha.', dash: 'Painel Geral' },
+      es: { dir: 'ltr', flag: '🇪🇸', code: 'ES', user: 'Usuario', pass: 'Contraseña', sign: 'Iniciar sesión', err: 'Ingresa usuario y contraseña.', dash: 'Panel General' },
+      fr: { dir: 'ltr', flag: '🇫🇷', code: 'FR', user: 'Nom d’utilisateur', pass: 'Mot de passe', sign: 'Connexion', err: 'Saisissez identifiant et mot de passe.', dash: 'Tableau de bord général' },
+      it: { dir: 'ltr', flag: '🇮🇹', code: 'IT', user: 'Nome utente', pass: 'Password', sign: 'Accedi', err: 'Inserisci nome utente e password.', dash: 'Dashboard Generale' }
+    };
+    let curLang = 'en', mode = 'New Player', nP = 0, aP = 0, pBal = 0;
+    const fmt = n => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const updStats = () => {
+      document.getElementById('sNew').textContent = nP;
+      document.getElementById('sAct').textContent = aP;
+      document.getElementById('sBal').textContent = fmt(pBal);
+    };
+    const setLang = code => {
+      curLang = tr[code] ? code : 'en';
+      const d = tr[curLang];
+      document.documentElement.lang = curLang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('langFlag').textContent = d.flag;
+      document.getElementById('langCode').textContent = d.code;
+      document.getElementById('lblUser').textContent = d.user;
+      document.getElementById('lblPass').textContent = d.pass;
+      document.getElementById('submitBtn').textContent = d.sign;
+      document.getElementById('username').placeholder = d.user;
+      document.getElementById('password').placeholder = d.pass;
+      if (document.getElementById('dashView').style.display === 'block' && document.getElementById('v-dashboard').style.display !== 'none') {
+        document.getElementById('secTitle').textContent = d.dash;
+      }
+    };
+    const closeDrawer = () => {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    };
+    const openDrawer = () => {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    };
+    const goSec = sec => {
+      closeDrawer();
+      document.getElementById('v-dashboard').style.display = 'none';
+      document.getElementById('v-account').style.display = 'none';
+      document.getElementById('v-finance').style.display = 'none';
+      if (sec === 'newPlayer' || sec === 'newAffiliate') {
+        mode = sec === 'newPlayer' ? 'New Player' : 'New Affiliate';
+        document.getElementById('v-account').style.display = 'block';
+        document.getElementById('secTitle').textContent = mode;
+        document.getElementById('accTitle').textContent = mode;
+        document.getElementById('roleBox').style.display = sec === 'newAffiliate' ? 'block' : 'none';
+        return;
+      }
+      if (sec !== 'dashboard') {
+        document.getElementById('v-finance').style.display = 'block';
+        document.getElementById('secTitle').textContent = sec;
+        document.getElementById('finTitle').textContent = sec;
+        if (sec === 'transfer') document.getElementById('fAct').value = 'Cross Level Transfer';
+        return;
+      }
+      document.getElementById('v-dashboard').style.display = 'block';
+      document.getElementById('secTitle').textContent = tr[curLang].dash;
+    };
+
+    document.getElementById('langBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      document.getElementById('langMenu').classList.toggle('open');
+    });
+    document.querySelectorAll('.lang-item').forEach(b => b.addEventListener('click', () => {
+      setLang(b.dataset.lang);
+      document.getElementById('langMenu').classList.remove('open');
+    }));
+    document.addEventListener('click', () => document.getElementById('langMenu').classList.remove('open'));
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      document.getElementById('themeKnob').textContent = dark ? '☾' : '☀';
+    });
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const p = document.getElementById('password');
+      const h = p.type === 'password';
+      p.type = h ? 'text' : 'password';
+      document.getElementById('togglePass').textContent = h ? '👁' : '🚫';
+    });
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const m = document.getElementById('loginMsg');
+      if (!u || !p) { m.textContent = tr[curLang].err; return; }
+      m.textContent = '';
+      document.getElementById('topUser').textContent = u;
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('loginFooter').style.display = 'none';
+      document.getElementById('dashView').style.display = 'block';
+      document.getElementById('bnav').classList.add('open');
+      document.getElementById('menuBtn').style.display = 'inline-block';
+      document.getElementById('topWallet').style.display = 'block';
+      document.getElementById('topAcc').style.display = 'block';
+      updStats();
+      goSec('dashboard');
+    });
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      closeDrawer();
+      document.getElementById('dashView').style.display = 'none';
+      document.getElementById('bnav').classList.remove('open');
+      document.getElementById('menuBtn').style.display = 'none';
+      document.getElementById('topWallet').style.display = 'none';
+      document.getElementById('topAcc').style.display = 'none';
+      document.getElementById('loginView').style.display = 'flex';
+      document.getElementById('loginFooter').style.display = 'flex';
+      document.getElementById('password').value = '';
+    });
+    document.getElementById('menuBtn').addEventListener('click', openDrawer);
+    document.getElementById('moreBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+    document.getElementById('backdrop').addEventListener('click', closeDrawer);
+    document.getElementById('brandHome').addEventListener('click', () => {
+      if (document.getElementById('dashView').style.display === 'block') goSec('dashboard');
+    });
+    document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.sub).classList.toggle('open');
+    }));
+    document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => goSec(b.dataset.sec)));
+    document.getElementById('optChk').addEventListener('change', e => {
+      document.getElementById('optBox').style.display = e.target.checked ? 'block' : 'none';
+    });
+    document.getElementById('accForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('aUser').value.trim();
+      const p1 = document.getElementById('aPass1').value;
+      const p2 = document.getElementById('aPass2').value;
+      const m = document.getElementById('accMsg');
+      if (!u || !p1 || p1 !== p2) { m.className = 'msg'; m.textContent = 'Check password match.'; return; }
+      const par = document.getElementById('aParent').value.trim() || '2874198';
+      const cur = document.getElementById('aCurr').value;
+      const role = mode === 'New Affiliate' ? document.getElementById('aRole').value : 'Player';
+      if (mode === 'New Player') { nP += 1; aP += 1; updStats(); }
+      const tb = document.getElementById('accBody');
+      if (tb.querySelector('.empty')) tb.innerHTML = '';
+      tb.insertAdjacentHTML('afterbegin', `<tr><td>${mode}</td><td>${u}</td><td>${par}</td><td>${cur}</td><td>${role}</td></tr>`);
+      m.className = 'msg ok'; m.textContent = 'Created.';
+      e.target.reset(); document.getElementById('aParent').value = '2874198';
+    });
+    document.getElementById('finForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const t = document.getElementById('fTarget').value.trim();
+      const act = document.getElementById('fAct').value;
+      const amt = Number(document.getElementById('fAmt').value || 0);
+      const m = document.getElementById('finMsg');
+      if (!t || amt <= 0) { m.className = 'msg'; m.textContent = 'Invalid input.'; return; }
+      pBal = act === 'Withdraw' ? Math.max(0, pBal - amt) : pBal + amt;
+      updStats();
+      const tb = document.getElementById('finBody');
+      if (tb.querySelector('.empty')) tb.innerHTML = '';
+      tb.insertAdjacentHTML('afterbegin', `<tr><td>${act}</td><td>${t}</td><td>${fmt(amt)}</td><td>LBP</td></tr>`);
+      m.className = 'msg ok'; m.textContent = 'Done.';
+      e.target.reset();
+    });
+    document.getElementById('acceptBtn').addEventListener('click', () => {
+      document.getElementById('repBody').innerHTML = '<tr><td>LBP</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>';
+    });
+  </script>
+</body>
+</html>
