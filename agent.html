@@ -75,3 +75,509 @@
     .footer { padding:10px 14px; display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
   </style>
 </head>
+<body>
+  <header class="topbar">
+    <div class="row">
+      <button type="button" class="icon-btn" id="menuBtn" style="display:none;">☰</button>
+      <div class="brand" id="brandHome">
+        <div class="brand-icon">G</div>
+        <div><span class="brand-top">Game</span><span class="brand-bottom">DADDY</span></div>
+      </div>
+      <div class="meta-col" id="topWallet" style="display:none;">
+        <div class="meta-sub" id="topCurr">LBP</div>
+        <div id="walletAmt"><b>8,992,948,000.00</b></div>
+      </div>
+    </div>
+    <div class="ctrl-wrap">
+      <div class="meta-col" id="topAcc" style="display:none; text-align:end;">
+        <div id="topUser">Agent</div>
+        <div class="meta-sub">skin</div>
+      </div>
+      <button type="button" class="switch" id="themeBtn" aria-label="Theme"><span class="knob" id="themeKnob">☀</span></button>
+      <button type="button" class="lang-btn" id="langBtn"><span id="langFlag">🇺🇸</span><span id="langCode">EN</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button type="button" class="lang-item" data-lang="en">🇺🇸 English</button>
+        <button type="button" class="lang-item" data-lang="ar">🇸🇦 العربية</button>
+        <button type="button" class="lang-item" data-lang="pt">🇧🇷 Português</button>
+        <button type="button" class="lang-item" data-lang="es">🇪🇸 Español</button>
+        <button type="button" class="lang-item" data-lang="fr">🇫🇷 Français</button>
+        <button type="button" class="lang-item" data-lang="it">🇮🇹 Italiano</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top"><span id="menuLbl">Menu</span><button type="button" class="icon-btn" id="closeDrawer" style="color:var(--text);border-color:var(--bd);">✕</button></div>
+    <button type="button" class="nav-btn active" data-sec="dashboard"><span>🏠 <span class="t-home">Home</span></span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sec="reports"><span>📄 <span class="t-rep">Reports</span></span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sub="finSub"><span>🏛 <span class="t-fin">Finance</span></span><span>⌃</span></button>
+    <div class="sub-box open" id="finSub">
+      <button type="button" class="sub-btn" data-sec="statements">Statements Summary</button>
+      <button type="button" class="sub-btn" data-sec="psp">PSP Financial</button>
+      <button type="button" class="sub-btn" data-sec="banking">Player Banking</button>
+      <button type="button" class="sub-btn" data-sec="transfer">Cross Level Transfer</button>
+    </div>
+    <button type="button" class="nav-btn" data-sec="analytics"><span>📈 <span class="t-ana">Analytics</span></span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sub="accSub"><span>👤+ <span class="t-newacc">New Account</span></span><span>⌃</span></button>
+    <div class="sub-box open" id="accSub">
+      <button type="button" class="sub-btn" data-sec="newPlayer">New Player</button>
+      <button type="button" class="sub-btn" data-sec="newAffiliate">New Affiliate</button>
+    </div>
+    <button type="button" class="nav-btn" data-sec="content"><span>🧩 <span class="t-cnt">Game Content Manager</span></span><span>⌄</span></button>
+    <button type="button" class="nav-btn" data-sec="limits"><span>⏱ <span class="t-lim">Bet Limits</span></span><span></span></button>
+    <button type="button" class="nav-btn" id="logoutBtn" style="color:var(--danger);"><span>↩ <span class="t-out">Sign Out</span></span><span></span></button>
+  </aside>
+
+  <main class="login-main" id="loginView">
+    <form class="login-box" id="loginForm">
+      <div class="field">
+        <label class="label" for="username"><span class="req">*</span><span id="lblUser">Username</span></label>
+        <div class="in-wrap"><input type="text" id="username" class="control" placeholder="Username" /></div>
+      </div>
+      <div class="field">
+        <label class="label" for="password"><span class="req">*</span><span id="lblPass">Password</span></label>
+        <div class="in-wrap">
+          <input type="password" id="password" class="control" placeholder="Password" />
+          <button type="button" class="eye" id="togglePass">🚫</button>
+        </div>
+      </div>
+      <button type="submit" class="btn" id="submitBtn">Sign in</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </main>
+
+  <section class="dash" id="dashView">
+    <div class="head-bar">
+      <h2 style="margin:0;font-size:19px;" id="secTitle">General Dashboard</h2>
+      <div class="row">
+        <button type="button" class="icon-btn" style="color:var(--text);border-color:var(--bd);font-size:12.5px;padding:6px 10px;" id="filterBtn">▽ Filters</button>
+        <button type="button" class="btn btn-sm" id="acceptBtn">Accept</button>
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <div><label class="label">Currency</label><select id="fltCurr" class="control"><option value="ALL">All</option><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
+      <div><label class="label">Period</label><select id="fltPer" class="control"><option value="Today">Today</option><option value="7D">Last 7 Days</option><option value="30D">Last 30 Days</option></select></div>
+      <div><label class="label">Account Search</label><input type="text" id="fltSearch" class="control" placeholder="ID / Username" /></div>
+    </div>
+
+    <div id="v-dashboard">
+      <div class="grid">
+        <div class="card"><div class="card-t">👤+ New Players</div><div class="num" id="sNew">0</div></div>
+        <div class="card"><div class="card-t">👛 Players Balance</div><div class="num" id="sBal">0.00</div></div>
+        <div class="card"><div class="card-t">👤 Active Players</div><div class="num" id="sAct">0</div></div>
+        <div class="card"><div class="card-t">🤝 Affiliates / Agents</div><div class="num" id="sAff">0</div></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px;">Game Reports</h3>
+        <div class="table-wrap"><table><thead><tr><th>Currency</th><th>W/L</th><th>Bet Total</th><th>Win Total</th></tr></thead><tbody id="repBody"><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 10px;font-size:15px;">First Time Statements</h3>
+        <div class="table-wrap"><table><thead><tr><th>Type</th><th>Amount</th><th>Sub Type</th><th>Count</th></tr></thead><tbody id="ftsBody"><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <div id="v-account" style="display:none;">
+      <form class="form-card" id="accForm">
+        <h3 style="margin:0 0 12px;font-size:16px;" id="accTitle">New Player</h3>
+        <div class="field"><label class="label"><span class="req">*</span>Username</label><input type="text" id="aUser" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Password</label><input type="password" id="aPass1" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Password Repeat</label><input type="password" id="aPass2" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Parent Id</label><input type="text" id="aParent" class="control" value="2874198" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span>Currencies</label><select id="aCurr" class="control"><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
+        <div class="field" id="roleBox" style="display:none;"><label class="label">Roles And Permissions</label><select id="aRole" class="control"><option value="Agent" selected>Agent</option><option value="Super Agent">Super Agent</option><option value="Affiliate">Affiliate</option></select></div>
+        <label class="row" style="margin-bottom:12px;font-size:13px;"><input type="checkbox" id="optChk" /><span>Show Optional Fields</span></label>
+        <div class="field" id="optBox" style="display:none;"><label class="label">Note / Commission (%)</label><input type="text" id="aNote" class="control" placeholder="e.g. Sub-agent 15%" /></div>
+        <button type="submit" class="btn">Save</button>
+        <div class="msg" id="accMsg"></div>
+      </form>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Type</th><th>Username</th><th>Parent Id</th><th>Currency</th><th>Role</th><th>Note</th></tr></thead><tbody id="accBody"><tr><td colspan="6" class="empty">No accounts yet</td></tr></tbody></table></div></div>
+    </div>
+
+    <div id="v-finance" style="display:none;">
+      <form class="form-card" id="finForm">
+        <h3 style="margin:0 0 12px;font-size:16px;" id="finTitle">Player Banking</h3>
+        <div class="field"><label class="label"><span class="req">*</span>Account / Player / Agent ID</label><input type="text" id="fTarget" class="control" required /></div>
+        <div class="field"><label class="label">Action</label><select id="fAct" class="control"><option value="Deposit">Deposit</option><option value="Withdraw">Withdraw</option><option value="Cross Level Transfer">Cross Level Transfer</option></select></div>
+        <div class="field"><label class="label"><span class="req">*</span>Amount</label><input type="number" id="fAmt" class="control" min="1" required /></div>
+        <div class="field"><label class="label">Currency</label><select id="fCurr" class="control"><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
+        <button type="submit" class="btn">Submit</button>
+        <div class="msg" id="finMsg"></div>
+      </form>
+      <div class="panel"><div class="table-wrap"><table><thead><tr><th>Action</th><th>Account</th><th>Amount</th><th>Currency</th></tr></thead><tbody id="finBody"><tr><td colspan="4" class="empty">No transactions yet</td></tr></tbody></table></div></div>
+    </div>
+
+    <div id="v-extra" style="display:none;">
+      <div class="panel" id="extraPanel"></div>
+    </div>
+
+    <footer class="footer" style="padding-inline:0;"><span>© 2025 GameDaddy</span><span>Version 5aaa0e0</span></footer>
+  </section>
+
+  <nav class="bnav" id="bnav">
+    <button type="button" class="bnav-btn" data-sec="newPlayer"><span>👤+</span><span>New Player</span></button>
+    <button type="button" class="bnav-btn" data-sec="banking"><span>💳</span><span>Player Banking</span></button>
+    <button type="button" class="bnav-btn" data-sec="transfer"><span>⇄</span><span>Account Transf...</span></button>
+    <button type="button" class="bnav-btn" id="moreBtn"><span>•••</span><span>More</span></button>
+  </nav>
+
+  <footer class="footer" id="loginFooter"><span>© 2025 GameDaddy</span><span>Version 5aaa0e0</span></footer>
+  <script>
+    const tr = {
+      en: { dir:'ltr', flag:'🇺🇸', code:'EN', menu:'Menu', home:'Home', rep:'Reports', fin:'Finance', ana:'Analytics', newacc:'New Account', cnt:'Game Content Manager', lim:'Bet Limits', out:'Sign Out', user:'Username', pass:'Password', sign:'Sign in', err:'Enter username and password.', dash:'General Dashboard' },
+      ar: { dir:'rtl', flag:'🇸🇦', code:'AR', menu:'القائمة', home:'الرئيسية', rep:'التقارير', fin:'المالية', ana:'التحليلات', newacc:'حساب جديد', cnt:'إدارة المحتوى', lim:'حدود الرهان', out:'تسجيل الخروج', user:'اسم المستخدم', pass:'كلمة المرور', sign:'تسجيل الدخول', err:'أدخل اسم المستخدم وكلمة المرور.', dash:'لوحة التحكم العامة' },
+      pt: { dir:'ltr', flag:'🇧🇷', code:'PT', menu:'Menu', home:'Início', rep:'Relatórios', fin:'Financeiro', ana:'Análises', newacc:'Nova Conta', cnt:'Gestor de Jogos', lim:'Limites', out:'Sair', user:'Usuário', pass:'Senha', sign:'Entrar', err:'Digite usuário e senha.', dash:'Painel Geral' },
+      es: { dir:'ltr', flag:'🇪🇸', code:'ES', menu:'Menú', home:'Inicio', rep:'Reportes', fin:'Finanzas', ana:'Analítica', newacc:'Nueva Cuenta', cnt:'Gestor de Juegos', lim:'Límites', out:'Cerrar sesión', user:'Usuario', pass:'Contraseña', sign:'Iniciar sesión', err:'Ingresa usuario y contraseña.', dash:'Panel General' },
+      fr: { dir:'ltr', flag:'🇫🇷', code:'FR', menu:'Menu', home:'Accueil', rep:'Rapports', fin:'Finance', ana:'Analytique', newacc:'Nouveau Compte', cnt:'Contenu Jeux', lim:'Limites', out:'Déconnexion', user:'Nom d’utilisateur', pass:'Mot de passe', sign:'Connexion', err:'Saisissez identifiant et mot de passe.', dash:'Tableau de bord général' },
+      it: { dir:'ltr', flag:'🇮🇹', code:'IT', menu:'Menu', home:'Home', rep:'Report', fin:'Finanza', ana:'Analytics', newacc:'Nuovo Account', cnt:'Gestione Giochi', lim:'Limiti', out:'Esci', user:'Nome utente', pass:'Password', sign:'Accedi', err:'Inserisci nome utente e password.', dash:'Dashboard Generale' }
+    };
+    const STORAGE_KEY = 'gamedaddy_agent_v2';
+    const defaultState = {
+      lang: 'en', dark: false, walletLbp: 8992948000, walletUsd: 12450,
+      newPlayers: 0, activePlayers: 0, playersBal: 0, affiliates: 0,
+      accounts: [], transactions: [],
+      games: [
+        { name: 'Aviator / Crash', provider: 'Spribe', enabled: true },
+        { name: 'Live Roulette', provider: 'Evolution', enabled: true },
+        { name: 'Slots & Jackpots', provider: 'Pragmatic', enabled: true },
+        { name: 'Sportsbook Live', provider: 'BetConstruct', enabled: false }
+      ],
+      limits: { maxBetLbp: 50000000, maxBetUsd: 500, dailyWithdrawLbp: 250000000 }
+    };
+    let st = JSON.parse(JSON.stringify(defaultState));
+    let curSec = 'dashboard', accMode = 'New Player';
+
+    const saveSt = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch(e) {} };
+    const loadSt = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) st = { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+      } catch(e) {}
+    };
+    const fmt = n => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const updTop = () => {
+      const curr = document.getElementById('fltCurr').value;
+      document.getElementById('topCurr').textContent = curr === 'USD' ? 'USD' : 'LBP';
+      document.getElementById('walletAmt').innerHTML = curr === 'USD' ? `<b>${fmt(st.walletUsd)}</b>` : `<b>${fmt(st.walletLbp)}</b>`;
+      document.getElementById('sNew').textContent = st.newPlayers;
+      document.getElementById('sAct').textContent = st.activePlayers;
+      document.getElementById('sBal').textContent = fmt(st.playersBal);
+      document.getElementById('sAff').textContent = st.affiliates;
+    };
+
+    const setLang = code => {
+      st.lang = tr[code] ? code : 'en';
+      const d = tr[st.lang];
+      document.documentElement.lang = st.lang;
+      document.documentElement.dir = d.dir;
+      document.getElementById('langFlag').textContent = d.flag;
+      document.getElementById('langCode').textContent = d.code;
+      document.getElementById('menuLbl').textContent = d.menu;
+      document.querySelectorAll('.t-home').forEach(el => el.textContent = d.home);
+      document.querySelectorAll('.t-rep').forEach(el => el.textContent = d.rep);
+      document.querySelectorAll('.t-fin').forEach(el => el.textContent = d.fin);
+      document.querySelectorAll('.t-ana').forEach(el => el.textContent = d.ana);
+      document.querySelectorAll('.t-newacc').forEach(el => el.textContent = d.newacc);
+      document.querySelectorAll('.t-cnt').forEach(el => el.textContent = d.cnt);
+      document.querySelectorAll('.t-lim').forEach(el => el.textContent = d.lim);
+      document.querySelectorAll('.t-out').forEach(el => el.textContent = d.out);
+      document.getElementById('lblUser').textContent = d.user;
+      document.getElementById('lblPass').textContent = d.pass;
+      document.getElementById('submitBtn').textContent = d.sign;
+      document.getElementById('username').placeholder = d.user;
+      document.getElementById('password').placeholder = d.pass;
+      if (document.getElementById('dashView').style.display === 'block' && curSec === 'dashboard') {
+        document.getElementById('secTitle').textContent = d.dash;
+      }
+      saveSt();
+    };
+
+    const closeDrawer = () => {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    };
+    const openDrawer = () => {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    };
+    const renderTables = () => {
+      const q = (document.getElementById('fltSearch').value || '').trim().toLowerCase();
+      const currFlt = document.getElementById('fltCurr').value;
+
+      const accTb = document.getElementById('accBody');
+      const accRows = st.accounts.filter(a =>
+        (!q || a.user.toLowerCase().includes(q) || a.parent.toLowerCase().includes(q) || a.role.toLowerCase().includes(q)) &&
+        (currFlt === 'ALL' || a.curr === currFlt)
+      );
+      accTb.innerHTML = accRows.length
+        ? accRows.map(a => `<tr><td>${a.type}</td><td><b>${a.user}</b></td><td>${a.parent}</td><td>${a.curr}</td><td><span class="badge">${a.role}</span></td><td>${a.note || '-'}</td></tr>`).join('')
+        : '<tr><td colspan="6" class="empty">No matching accounts</td></tr>';
+
+      const finTb = document.getElementById('finBody');
+      const finRows = st.transactions.filter(t =>
+        (!q || t.target.toLowerCase().includes(q) || t.act.toLowerCase().includes(q)) &&
+        (currFlt === 'ALL' || t.curr === currFlt)
+      );
+      finTb.innerHTML = finRows.length
+        ? finRows.map(t => `<tr><td><span class="badge ${t.act === 'Withdraw' ? 'red' : ''}">${t.act}</span></td><td><b>${t.target}</b></td><td>${fmt(t.amt)}</td><td>${t.curr}</td></tr>`).join('')
+        : '<tr><td colspan="4" class="empty">No matching transactions</td></tr>';
+    };
+
+    const renderExtra = sec => {
+      const box = document.getElementById('extraPanel');
+      if (sec === 'reports') {
+        box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">Detailed Reports</h3>
+          <div class="table-wrap"><table><thead><tr><th>Section</th><th>Period</th><th>Currency</th><th>Total Volume</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Players & Affiliates</td><td>${document.getElementById('fltPer').value}</td><td>${document.getElementById('fltCurr').value}</td><td>${fmt(st.playersBal)}</td><td><span class="badge">Active</span></td></tr>
+          <tr><td>Wallet Balance</td><td>${document.getElementById('fltPer').value}</td><td>LBP</td><td>${fmt(st.walletLbp)}</td><td><span class="badge">Synced</span></td></tr>
+          </tbody></table></div>`;
+      } else if (sec === 'statements') {
+        box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">Statements Summary</h3>
+          <div class="table-wrap"><table><thead><tr><th>Statement</th><th>Count</th><th>Amount (LBP)</th><th>Amount (USD)</th></tr></thead><tbody>
+          <tr><td>Created Accounts</td><td>${st.accounts.length}</td><td>-</td><td>-</td></tr>
+          <tr><td>Financial Operations</td><td>${st.transactions.length}</td><td>${fmt(st.walletLbp)}</td><td>${fmt(st.walletUsd)}</td></tr>
+          </tbody></table></div>`;
+      } else if (sec === 'psp') {
+        box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">PSP Financial</h3>
+          <div class="table-wrap"><table><thead><tr><th>Channel</th><th>Method</th><th>Currency</th><th>State</th></tr></thead><tbody>
+          <tr><td>Agent Cash Desk</td><td>Direct Settlement</td><td>LBP / USD</td><td><span class="badge">Online</span></td></tr>
+          <tr><td>Cross-Level Gateway</td><td>Sub-Agent Transfer</td><td>LBP / USD</td><td><span class="badge">Online</span></td></tr>
+          </tbody></table></div>`;
+      } else if (sec === 'analytics') {
+        box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">Performance Analytics</h3>
+          <div class="grid" style="margin-bottom:0;">
+            <div class="card"><div class="card-t">Total Accounts</div><div class="num">${st.accounts.length}</div></div>
+            <div class="card"><div class="card-t">Transactions Count</div><div class="num">${st.transactions.length}</div></div>
+            <div class="card"><div class="card-t">Active Games</div><div class="num">${st.games.filter(g => g.enabled).length} / ${st.games.length}</div></div>
+          </div>`;
+      } else if (sec === 'content') {
+        box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">Game Content Manager</h3>
+          ${st.games.map((g, i) => `<div class="toggle-row"><div><b>${g.name}</b><div class="meta-sub" style="color:var(--muted);">${g.provider}</div></div>
+          <button type="button" class="btn btn-sm ${g.enabled ? '' : 'btn-out'}" onclick="toggleGame(${i})">${g.enabled ? 'Enabled' : 'Disabled'}</button></div>`).join('')}`;
+      } else if (sec === 'limits') {
+        box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">Bet & Operation Limits</h3>
+          <div class="field"><label class="label">Max Bet Limit (LBP)</label><input type="number" id="limBetLbp" class="control" value="${st.limits.maxBetLbp}" /></div>
+          <div class="field"><label class="label">Max Bet Limit (USD)</label><input type="number" id="limBetUsd" class="control" value="${st.limits.maxBetUsd}" /></div>
+          <div class="field"><label class="label">Daily Withdraw Limit (LBP)</label><input type="number" id="limWdLbp" class="control" value="${st.limits.dailyWithdrawLbp}" /></div>
+          <button type="button" class="btn" id="saveLimBtn">Save Limits</button>
+          <div class="msg" id="limMsg"></div>`;
+        document.getElementById('saveLimBtn').addEventListener('click', () => {
+          st.limits.maxBetLbp = Number(document.getElementById('limBetLbp').value || 0);
+          st.limits.maxBetUsd = Number(document.getElementById('limBetUsd').value || 0);
+          st.limits.dailyWithdrawLbp = Number(document.getElementById('limWdLbp').value || 0);
+          saveSt();
+          const lm = document.getElementById('limMsg');
+          lm.className = 'msg ok';
+          lm.textContent = 'Limits saved.';
+        });
+      }
+    };
+
+    window.toggleGame = idx => {
+      st.games[idx].enabled = !st.games[idx].enabled;
+      saveSt();
+      renderExtra('content');
+      updTop();
+    };
+
+    const titlesMap = {
+      reports: 'Reports', statements: 'Statements Summary', psp: 'PSP Financial',
+      banking: 'Player Banking', transfer: 'Cross Level Transfer', analytics: 'Analytics',
+      content: 'Game Content Manager', limits: 'Bet Limits'
+    };
+
+    const goSec = sec => {
+      curSec = sec;
+      closeDrawer();
+      document.querySelectorAll('.nav-btn, .sub-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`[data-sec="${sec}"]`).forEach(b => b.classList.add('active'));
+
+      document.getElementById('v-dashboard').style.display = 'none';
+      document.getElementById('v-account').style.display = 'none';
+      document.getElementById('v-finance').style.display = 'none';
+      document.getElementById('v-extra').style.display = 'none';
+
+      if (sec === 'newPlayer' || sec === 'newAffiliate') {
+        accMode = sec === 'newPlayer' ? 'New Player' : 'New Affiliate';
+        document.getElementById('v-account').style.display = 'block';
+        document.getElementById('secTitle').textContent = accMode;
+        document.getElementById('accTitle').textContent = accMode;
+        document.getElementById('roleBox').style.display = sec === 'newAffiliate' ? 'block' : 'none';
+        renderTables();
+        return;
+      }
+      if (sec === 'banking' || sec === 'transfer') {
+        document.getElementById('v-finance').style.display = 'block';
+        const lbl = titlesMap[sec];
+        document.getElementById('secTitle').textContent = lbl;
+        document.getElementById('finTitle').textContent = lbl;
+        document.getElementById('fAct').value = sec === 'transfer' ? 'Cross Level Transfer' : 'Deposit';
+        renderTables();
+        return;
+      }
+      if (titlesMap[sec]) {
+        document.getElementById('v-extra').style.display = 'block';
+        document.getElementById('secTitle').textContent = titlesMap[sec];
+        renderExtra(sec);
+        return;
+      }
+      document.getElementById('v-dashboard').style.display = 'block';
+      document.getElementById('secTitle').textContent = tr[st.lang].dash;
+      renderTables();
+    };
+
+    document.getElementById('langBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      document.getElementById('langMenu').classList.toggle('open');
+    });
+    document.querySelectorAll('.lang-item').forEach(b => b.addEventListener('click', () => {
+      setLang(b.dataset.lang);
+      document.getElementById('langMenu').classList.remove('open');
+    }));
+    document.addEventListener('click', () => document.getElementById('langMenu').classList.remove('open'));
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      st.dark = document.body.classList.toggle('dark');
+      document.getElementById('themeKnob').textContent = st.dark ? '☾' : '☀';
+      saveSt();
+    });
+
+    document.getElementById('togglePass').addEventListener('click', () => {
+      const p = document.getElementById('password');
+      const h = p.type === 'password';
+      p.type = h ? 'text' : 'password';
+      document.getElementById('togglePass').textContent = h ? '👁' : '🚫';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const m = document.getElementById('loginMsg');
+      if (!u || !p) { m.textContent = tr[st.lang].err; return; }
+      m.textContent = '';
+      document.getElementById('topUser').textContent = u;
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('loginFooter').style.display = 'none';
+      document.getElementById('dashView').style.display = 'block';
+      document.getElementById('bnav').classList.add('open');
+      document.getElementById('menuBtn').style.display = 'inline-block';
+      document.getElementById('topWallet').style.display = 'block';
+      document.getElementById('topAcc').style.display = 'block';
+      updTop();
+      goSec('dashboard');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      closeDrawer();
+      document.getElementById('dashView').style.display = 'none';
+      document.getElementById('bnav').classList.remove('open');
+      document.getElementById('menuBtn').style.display = 'none';
+      document.getElementById('topWallet').style.display = 'none';
+      document.getElementById('topAcc').style.display = 'none';
+      document.getElementById('loginView').style.display = 'flex';
+      document.getElementById('loginFooter').style.display = 'flex';
+      document.getElementById('password').value = '';
+    });
+
+    document.getElementById('menuBtn').addEventListener('click', openDrawer);
+    document.getElementById('moreBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+    document.getElementById('backdrop').addEventListener('click', closeDrawer);
+    document.getElementById('brandHome').addEventListener('click', () => {
+      if (document.getElementById('dashView').style.display === 'block') goSec('dashboard');
+    });
+    document.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById(b.dataset.sub).classList.toggle('open');
+    }));
+    document.querySelectorAll('[data-sec]').forEach(b => b.addEventListener('click', () => goSec(b.dataset.sec)));
+
+    document.getElementById('optChk').addEventListener('change', e => {
+      document.getElementById('optBox').style.display = e.target.checked ? 'block' : 'none';
+    });
+
+    document.getElementById('accForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('aUser').value.trim();
+      const p1 = document.getElementById('aPass1').value;
+      const p2 = document.getElementById('aPass2').value;
+      const m = document.getElementById('accMsg');
+      if (!u || !p1 || p1 !== p2) { m.className = 'msg'; m.textContent = 'Check password match.'; return; }
+      const par = document.getElementById('aParent').value.trim() || '2874198';
+      const cur = document.getElementById('aCurr').value;
+      const role = accMode === 'New Affiliate' ? document.getElementById('aRole').value : 'Player';
+      const note = document.getElementById('aNote').value.trim();
+
+      st.accounts.unshift({ type: accMode, user: u, parent: par, curr: cur, role: role, note: note });
+      if (accMode === 'New Player') { st.newPlayers += 1; st.activePlayers += 1; }
+      else { st.affiliates += 1; }
+      saveSt();
+      updTop();
+      renderTables();
+
+      m.className = 'msg ok';
+      m.textContent = 'Created.';
+      e.target.reset();
+      document.getElementById('aParent').value = '2874198';
+      document.getElementById('optBox').style.display = 'none';
+    });
+
+    document.getElementById('finForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const t = document.getElementById('fTarget').value.trim();
+      const act = document.getElementById('fAct').value;
+      const amt = Number(document.getElementById('fAmt').value || 0);
+      const cur = document.getElementById('fCurr').value;
+      const m = document.getElementById('finMsg');
+      if (!t || amt <= 0) { m.className = 'msg'; m.textContent = 'Invalid input.'; return; }
+
+      if (act === 'Withdraw') {
+        st.playersBal = Math.max(0, st.playersBal - amt);
+        if (cur === 'USD') st.walletUsd += amt; else st.walletLbp += amt;
+      } else {
+        st.playersBal += amt;
+        if (cur === 'USD') st.walletUsd = Math.max(0, st.walletUsd - amt); else st.walletLbp = Math.max(0, st.walletLbp - amt);
+      }
+      st.transactions.unshift({ act, target: t, amt, curr: cur });
+      saveSt();
+      updTop();
+      renderTables();
+
+      m.className = 'msg ok';
+      m.textContent = 'Done.';
+      e.target.reset();
+    });
+
+    document.getElementById('filterBtn').addEventListener('click', () => {
+      document.getElementById('filterBar').classList.toggle('open');
+    });
+    ['fltCurr', 'fltPer', 'fltSearch'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        updTop();
+        renderTables();
+        if (titlesMap[curSec]) renderExtra(curSec);
+      });
+    });
+
+    document.getElementById('acceptBtn').addEventListener('click', () => {
+      const c = document.getElementById('fltCurr').value;
+      const currLabel = c === 'ALL' ? 'LBP' : c;
+      document.getElementById('repBody').innerHTML = `<tr><td>${currLabel}</td><td>${fmt(0)}</td><td>${fmt(0)}</td><td>${fmt(0)}</td></tr>`;
+      document.getElementById('ftsBody').innerHTML = `<tr><td>First Deposit</td><td>${fmt(st.playersBal)}</td><td>Player</td><td>${st.newPlayers}</td></tr>`;
+      updTop();
+      renderTables();
+    });
+
+    loadSt();
+    if (st.dark) {
+      document.body.classList.add('dark');
+      document.getElementById('themeKnob').textContent = '☾';
+    }
+    setLang(st.lang || 'en');
+    updTop();
+  </script>
+</body>
+</html>
