@@ -59,7 +59,8 @@
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; margin-bottom:12px; }
     .card, .panel { background:var(--surface); border:1px solid var(--bd); border-radius:6px; padding:13px; margin-bottom:12px; }
     .card-t { font-size:12px; color:var(--muted); font-weight:600; }
-    .num { font-size:18px; font-weight:800; color:var(--btn); margin-top:6px; }
+    .num { font-size:18px; font-weight:800; color:var(--btn); margin-top:6px; direction:ltr; unicode-bidi:isolate; text-align:start; }
+    .num-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
     .badge { display:inline-block; padding:2px 7px; border-radius:99px; font-size:11px; font-weight:700; background:rgba(30,107,88,.14); color:var(--btn); }
     .badge.red { background:rgba(220,38,38,.14); color:var(--danger); }
     .form-card { max-width:540px; background:var(--surface); border:1px solid var(--bd); border-radius:6px; padding:15px; margin-bottom:12px; }
@@ -85,7 +86,7 @@
       </div>
       <div class="meta-col" id="topWallet" style="display:none;">
         <div class="meta-sub" id="topCurr">LBP</div>
-        <div id="walletAmt"><b>8,992,948,000.00</b></div>
+        <div id="walletAmt" class="num-ltr"><b>8,992,948,000.00</b></div>
       </div>
     </div>
     <div class="ctrl-wrap">
@@ -113,16 +114,16 @@
     <button type="button" class="nav-btn" data-sec="reports"><span>📄 <span class="t-rep">Reports</span></span><span>⌄</span></button>
     <button type="button" class="nav-btn" data-sub="finSub"><span>🏛 <span class="t-fin">Finance</span></span><span>⌃</span></button>
     <div class="sub-box open" id="finSub">
-      <button type="button" class="sub-btn" data-sec="statements">Statements Summary</button>
-      <button type="button" class="sub-btn" data-sec="psp">PSP Financial</button>
-      <button type="button" class="sub-btn" data-sec="banking">Player Banking</button>
-      <button type="button" class="sub-btn" data-sec="transfer">Cross Level Transfer</button>
+      <button type="button" class="sub-btn t-stmt" data-sec="statements">Statements Summary</button>
+      <button type="button" class="sub-btn t-psp" data-sec="psp">PSP Financial</button>
+      <button type="button" class="sub-btn t-bank" data-sec="banking">Player Banking</button>
+      <button type="button" class="sub-btn t-trf" data-sec="transfer">Cross Level Transfer</button>
     </div>
     <button type="button" class="nav-btn" data-sec="analytics"><span>📈 <span class="t-ana">Analytics</span></span><span>⌄</span></button>
     <button type="button" class="nav-btn" data-sub="accSub"><span>👤+ <span class="t-newacc">New Account</span></span><span>⌃</span></button>
     <div class="sub-box open" id="accSub">
-      <button type="button" class="sub-btn" data-sec="newPlayer">New Player</button>
-      <button type="button" class="sub-btn" data-sec="newAffiliate">New Affiliate</button>
+      <button type="button" class="sub-btn t-npl" data-sec="newPlayer">New Player</button>
+      <button type="button" class="sub-btn t-naf" data-sec="newAffiliate">New Affiliate</button>
     </div>
     <button type="button" class="nav-btn" data-sec="content"><span>🧩 <span class="t-cnt">Game Content Manager</span></span><span>⌄</span></button>
     <button type="button" class="nav-btn" data-sec="limits"><span>⏱ <span class="t-lim">Bet Limits</span></span><span></span></button>
@@ -151,30 +152,30 @@
     <div class="head-bar">
       <h2 style="margin:0;font-size:19px;" id="secTitle">General Dashboard</h2>
       <div class="row">
-        <button type="button" class="icon-btn" style="color:var(--text);border-color:var(--bd);font-size:12.5px;padding:6px 10px;" id="filterBtn">▽ Filters</button>
-        <button type="button" class="btn btn-sm" id="acceptBtn">Accept</button>
+        <button type="button" class="icon-btn" style="color:var(--text);border-color:var(--bd);font-size:12.5px;padding:6px 10px;" id="filterBtn">▽ <span class="t-flt">Filters</span></button>
+        <button type="button" class="btn btn-sm t-acc" id="acceptBtn">Accept</button>
       </div>
     </div>
 
     <div class="filter-bar" id="filterBar">
-      <div><label class="label">Currency</label><select id="fltCurr" class="control"><option value="ALL">All</option><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
-      <div><label class="label">Period</label><select id="fltPer" class="control"><option value="Today">Today</option><option value="7D">Last 7 Days</option><option value="30D">Last 30 Days</option></select></div>
-      <div><label class="label">Account Search</label><input type="text" id="fltSearch" class="control" placeholder="ID / Username" /></div>
+      <div><label class="label t-curr">Currency</label><select id="fltCurr" class="control"><option value="ALL">All</option><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
+      <div><label class="label t-per">Period</label><select id="fltPer" class="control"><option value="Today">Today</option><option value="7D">Last 7 Days</option><option value="30D">Last 30 Days</option></select></div>
+      <div><label class="label t-srch">Account Search</label><input type="text" id="fltSearch" class="control" placeholder="ID / Username" /></div>
     </div>
 
     <div id="v-dashboard">
       <div class="grid">
-        <div class="card"><div class="card-t">👤+ New Players</div><div class="num" id="sNew">0</div></div>
-        <div class="card"><div class="card-t">👛 Players Balance</div><div class="num" id="sBal">0.00</div></div>
-        <div class="card"><div class="card-t">👤 Active Players</div><div class="num" id="sAct">0</div></div>
-        <div class="card"><div class="card-t">🤝 Affiliates / Agents</div><div class="num" id="sAff">0</div></div>
+        <div class="card"><div class="card-t">👤+ <span class="t-snew">New Players</span></div><div class="num" id="sNew">0</div></div>
+        <div class="card"><div class="card-t">👛 <span class="t-sbal">Players Balance</span></div><div class="num" id="sBal">0.00</div></div>
+        <div class="card"><div class="card-t">👤 <span class="t-sact">Active Players</span></div><div class="num" id="sAct">0</div></div>
+        <div class="card"><div class="card-t">🤝 <span class="t-saff">Affiliates / Agents</span></div><div class="num" id="sAff">0</div></div>
       </div>
       <div class="panel">
-        <h3 style="margin:0 0 10px;font-size:15px;">Game Reports</h3>
-        <div class="table-wrap"><table><thead><tr><th>Currency</th><th>W/L</th><th>Bet Total</th><th>Win Total</th></tr></thead><tbody id="repBody"><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
+        <h3 style="margin:0 0 10px;font-size:15px;" class="t-greprep">Game Reports</h3>
+        <div class="table-wrap"><table><thead><tr><th class="t-curr">Currency</th><th>W/L</th><th>Bet Total</th><th>Win Total</th></tr></thead><tbody id="repBody"><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
       </div>
       <div class="panel">
-        <h3 style="margin:0 0 10px;font-size:15px;">First Time Statements</h3>
+        <h3 style="margin:0 0 10px;font-size:15px;" class="t-fts">First Time Statements</h3>
         <div class="table-wrap"><table><thead><tr><th>Type</th><th>Amount</th><th>Sub Type</th><th>Count</th></tr></thead><tbody id="ftsBody"><tr><td colspan="4" class="empty">📭 No data selected</td></tr></tbody></table></div>
       </div>
     </div>
@@ -182,11 +183,11 @@
     <div id="v-account" style="display:none;">
       <form class="form-card" id="accForm">
         <h3 style="margin:0 0 12px;font-size:16px;" id="accTitle">New Player</h3>
-        <div class="field"><label class="label"><span class="req">*</span>Username</label><input type="text" id="aUser" class="control" required /></div>
-        <div class="field"><label class="label"><span class="req">*</span>Password</label><input type="password" id="aPass1" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span><span class="t-user">Username</span></label><input type="text" id="aUser" class="control" required /></div>
+        <div class="field"><label class="label"><span class="req">*</span><span class="t-pass">Password</span></label><input type="password" id="aPass1" class="control" required /></div>
         <div class="field"><label class="label"><span class="req">*</span>Password Repeat</label><input type="password" id="aPass2" class="control" required /></div>
         <div class="field"><label class="label"><span class="req">*</span>Parent Id</label><input type="text" id="aParent" class="control" value="2874198" required /></div>
-        <div class="field"><label class="label"><span class="req">*</span>Currencies</label><select id="aCurr" class="control"><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
+        <div class="field"><label class="label"><span class="req">*</span><span class="t-curr">Currencies</span></label><select id="aCurr" class="control"><option value="LBP" selected>LBP</option><option value="USD">USD</option></select></div>
         <div class="field" id="roleBox" style="display:none;"><label class="label">Roles And Permissions</label><select id="aRole" class="control"><option value="Agent" selected>Agent</option><option value="Super Agent">Super Agent</option><option value="Affiliate">Affiliate</option></select></div>
         <label class="row" style="margin-bottom:12px;font-size:13px;"><input type="checkbox" id="optChk" /><span>Show Optional Fields</span></label>
         <div class="field" id="optBox" style="display:none;"><label class="label">Note / Commission (%)</label><input type="text" id="aNote" class="control" placeholder="e.g. Sub-agent 15%" /></div>
@@ -217,21 +218,21 @@
   </section>
 
   <nav class="bnav" id="bnav">
-    <button type="button" class="bnav-btn" data-sec="newPlayer"><span>👤+</span><span>New Player</span></button>
-    <button type="button" class="bnav-btn" data-sec="banking"><span>💳</span><span>Player Banking</span></button>
-    <button type="button" class="bnav-btn" data-sec="transfer"><span>⇄</span><span>Account Transf...</span></button>
-    <button type="button" class="bnav-btn" id="moreBtn"><span>•••</span><span>More</span></button>
+    <button type="button" class="bnav-btn" data-sec="newPlayer"><span>👤+</span><span class="t-npl">New Player</span></button>
+    <button type="button" class="bnav-btn" data-sec="banking"><span>💳</span><span class="t-bank">Player Banking</span></button>
+    <button type="button" class="bnav-btn" data-sec="transfer"><span>⇄</span><span class="t-trf-s">Account Transf...</span></button>
+    <button type="button" class="bnav-btn" id="moreBtn"><span>•••</span><span class="t-more">More</span></button>
   </nav>
 
   <footer class="footer" id="loginFooter"><span>© 2025 GameDaddy</span><span>Version 5aaa0e0</span></footer>
   <script>
     const tr = {
-      en: { dir:'ltr', flag:'🇺🇸', code:'EN', menu:'Menu', home:'Home', rep:'Reports', fin:'Finance', ana:'Analytics', newacc:'New Account', cnt:'Game Content Manager', lim:'Bet Limits', out:'Sign Out', user:'Username', pass:'Password', sign:'Sign in', err:'Enter username and password.', dash:'General Dashboard' },
-      ar: { dir:'rtl', flag:'🇸🇦', code:'AR', menu:'القائمة', home:'الرئيسية', rep:'التقارير', fin:'المالية', ana:'التحليلات', newacc:'حساب جديد', cnt:'إدارة المحتوى', lim:'حدود الرهان', out:'تسجيل الخروج', user:'اسم المستخدم', pass:'كلمة المرور', sign:'تسجيل الدخول', err:'أدخل اسم المستخدم وكلمة المرور.', dash:'لوحة التحكم العامة' },
-      pt: { dir:'ltr', flag:'🇧🇷', code:'PT', menu:'Menu', home:'Início', rep:'Relatórios', fin:'Financeiro', ana:'Análises', newacc:'Nova Conta', cnt:'Gestor de Jogos', lim:'Limites', out:'Sair', user:'Usuário', pass:'Senha', sign:'Entrar', err:'Digite usuário e senha.', dash:'Painel Geral' },
-      es: { dir:'ltr', flag:'🇪🇸', code:'ES', menu:'Menú', home:'Inicio', rep:'Reportes', fin:'Finanzas', ana:'Analítica', newacc:'Nueva Cuenta', cnt:'Gestor de Juegos', lim:'Límites', out:'Cerrar sesión', user:'Usuario', pass:'Contraseña', sign:'Iniciar sesión', err:'Ingresa usuario y contraseña.', dash:'Panel General' },
-      fr: { dir:'ltr', flag:'🇫🇷', code:'FR', menu:'Menu', home:'Accueil', rep:'Rapports', fin:'Finance', ana:'Analytique', newacc:'Nouveau Compte', cnt:'Contenu Jeux', lim:'Limites', out:'Déconnexion', user:'Nom d’utilisateur', pass:'Mot de passe', sign:'Connexion', err:'Saisissez identifiant et mot de passe.', dash:'Tableau de bord général' },
-      it: { dir:'ltr', flag:'🇮🇹', code:'IT', menu:'Menu', home:'Home', rep:'Report', fin:'Finanza', ana:'Analytics', newacc:'Nuovo Account', cnt:'Gestione Giochi', lim:'Limiti', out:'Esci', user:'Nome utente', pass:'Password', sign:'Accedi', err:'Inserisci nome utente e password.', dash:'Dashboard Generale' }
+      en: { dir:'ltr', flag:'🇺🇸', code:'EN', menu:'Menu', home:'Home', rep:'Reports', fin:'Finance', ana:'Analytics', newacc:'New Account', cnt:'Game Content Manager', lim:'Bet Limits', out:'Sign Out', user:'Username', pass:'Password', sign:'Sign in', err:'Enter username and password.', dash:'General Dashboard', stmt:'Statements Summary', psp:'PSP Financial', bank:'Player Banking', trf:'Cross Level Transfer', trfS:'Account Transf...', npl:'New Player', naf:'New Affiliate', flt:'Filters', acc:'Accept', curr:'Currency', per:'Period', srch:'Account Search', snew:'New Players', sbal:'Players Balance', sact:'Active Players', saff:'Affiliates / Agents', greprep:'Game Reports', fts:'First Time Statements', more:'More' },
+      ar: { dir:'rtl', flag:'🇸🇦', code:'AR', menu:'القائمة', home:'الرئيسية', rep:'التقارير', fin:'المالية', ana:'التحليلات', newacc:'حساب جديد', cnt:'إدارة المحتوى', lim:'حدود الرهان', out:'تسجيل الخروج', user:'اسم المستخدم', pass:'كلمة المرور', sign:'تسجيل الدخول', err:'أدخل اسم المستخدم وكلمة المرور.', dash:'لوحة التحكم العامة', stmt:'ملخص الكشوفات', psp:'مالية بوابات الدفع', bank:'عمليات اللاعبين', trf:'تحويل بين المستويات', trfS:'تحويل حساب...', npl:'لاعب جديد', naf:'وكيل / مسوّق جديد', flt:'فلاتر', acc:'تطبيق', curr:'العملة', per:'الفترة', srch:'بحث عن حساب', snew:'لاعبون جدد', sbal:'أرصدة اللاعبين', sact:'لاعبون نشطون', saff:'الوكلاء / المسوّقون', greprep:'تقارير الألعاب', fts:'كشوفات أول مرة', more:'المزيد' },
+      pt: { dir:'ltr', flag:'🇧🇷', code:'PT', menu:'Menu', home:'Início', rep:'Relatórios', fin:'Financeiro', ana:'Análises', newacc:'Nova Conta', cnt:'Gestor de Jogos', lim:'Limites', out:'Sair', user:'Usuário', pass:'Senha', sign:'Entrar', err:'Digite usuário e senha.', dash:'Painel Geral', stmt:'Resumo de Extratos', psp:'Financeiro PSP', bank:'Banco do Jogador', trf:'Transferência Nível', trfS:'Transf. Conta...', npl:'Novo Jogador', naf:'Novo Afiliado', flt:'Filtros', acc:'Aceitar', curr:'Moeda', per:'Período', srch:'Buscar Conta', snew:'Novos Jogadores', sbal:'Saldo Jogadores', sact:'Jogadores Ativos', saff:'Afiliados / Agentes', greprep:'Relatórios de Jogos', fts:'Primeiros Extratos', more:'Mais' },
+      es: { dir:'ltr', flag:'🇪🇸', code:'ES', menu:'Menú', home:'Inicio', rep:'Reportes', fin:'Finanzas', ana:'Analítica', newacc:'Nueva Cuenta', cnt:'Gestor de Juegos', lim:'Límites', out:'Cerrar sesión', user:'Usuario', pass:'Contraseña', sign:'Iniciar sesión', err:'Ingresa usuario y contraseña.', dash:'Panel General', stmt:'Resumen de Estados', psp:'Finanzas PSP', bank:'Banca Jugador', trf:'Transferencia Nivel', trfS:'Transf. Cuenta...', npl:'Nuevo Jugador', naf:'Nuevo Afiliado', flt:'Filtros', acc:'Aceptar', curr:'Moneda', per:'Período', srch:'Buscar Cuenta', snew:'Nuevos Jugadores', sbal:'Saldo Jugadores', sact:'Jugadores Activos', saff:'Afiliados / Agentes', greprep:'Reportes de Juegos', fts:'Primeros Estados', more:'Más' },
+      fr: { dir:'ltr', flag:'🇫🇷', code:'FR', menu:'Menu', home:'Accueil', rep:'Rapports', fin:'Finance', ana:'Analytique', newacc:'Nouveau Compte', cnt:'Contenu Jeux', lim:'Limites', out:'Déconnexion', user:'Nom d’utilisateur', pass:'Mot de passe', sign:'Connexion', err:'Saisissez identifiant et mot de passe.', dash:'Tableau de bord général', stmt:'Résumé Relevés', psp:'Finance PSP', bank:'Banque Joueur', trf:'Transfert Niveau', trfS:'Transf. Compte...', npl:'Nouveau Joueur', naf:'Nouvel Affilié', flt:'Filtres', acc:'Accepter', curr:'Devise', per:'Période', srch:'Rechercher Compte', snew:'Nouveaux Joueurs', sbal:'Solde Joueurs', sact:'Joueurs Actifs', saff:'Affiliés / Agents', greprep:'Rapports Jeux', fts:'Premiers Relevés', more:'Plus' },
+      it: { dir:'ltr', flag:'🇮🇹', code:'IT', menu:'Menu', home:'Home', rep:'Report', fin:'Finanza', ana:'Analytics', newacc:'Nuovo Account', cnt:'Gestione Giochi', lim:'Limiti', out:'Esci', user:'Nome utente', pass:'Password', sign:'Accedi', err:'Inserisci nome utente e password.', dash:'Dashboard Generale', stmt:'Riepilogo Estratti', psp:'Finanza PSP', bank:'Banca Giocatore', trf:'Trasferimento Livello', trfS:'Trasf. Account...', npl:'Nuovo Giocatore', naf:'Nuovo Affiliato', flt:'Filtri', acc:'Accetta', curr:'Valuta', per:'Periodo', srch:'Cerca Account', snew:'Nuovi Giocatori', sbal:'Saldo Giocatori', sact:'Giocatori Attivi', saff:'Affiliati / Agenti', greprep:'Report Giochi', fts:'Primi Estratti', more:'Altro' }
     };
     const STORAGE_KEY = 'gamedaddy_agent_v2';
     const defaultState = {
@@ -256,16 +257,16 @@
         if (raw) st = { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
       } catch(e) {}
     };
-    const fmt = n => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmt = n => `<span class="num-ltr">${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
 
     const updTop = () => {
       const curr = document.getElementById('fltCurr').value;
       document.getElementById('topCurr').textContent = curr === 'USD' ? 'USD' : 'LBP';
       document.getElementById('walletAmt').innerHTML = curr === 'USD' ? `<b>${fmt(st.walletUsd)}</b>` : `<b>${fmt(st.walletLbp)}</b>`;
-      document.getElementById('sNew').textContent = st.newPlayers;
-      document.getElementById('sAct').textContent = st.activePlayers;
-      document.getElementById('sBal').textContent = fmt(st.playersBal);
-      document.getElementById('sAff').textContent = st.affiliates;
+      document.getElementById('sNew').innerHTML = `<span class="num-ltr">${st.newPlayers}</span>`;
+      document.getElementById('sAct').innerHTML = `<span class="num-ltr">${st.activePlayers}</span>`;
+      document.getElementById('sBal').innerHTML = fmt(st.playersBal);
+      document.getElementById('sAff').innerHTML = `<span class="num-ltr">${st.affiliates}</span>`;
     };
 
     const setLang = code => {
@@ -276,14 +277,18 @@
       document.getElementById('langFlag').textContent = d.flag;
       document.getElementById('langCode').textContent = d.code;
       document.getElementById('menuLbl').textContent = d.menu;
-      document.querySelectorAll('.t-home').forEach(el => el.textContent = d.home);
-      document.querySelectorAll('.t-rep').forEach(el => el.textContent = d.rep);
-      document.querySelectorAll('.t-fin').forEach(el => el.textContent = d.fin);
-      document.querySelectorAll('.t-ana').forEach(el => el.textContent = d.ana);
-      document.querySelectorAll('.t-newacc').forEach(el => el.textContent = d.newacc);
-      document.querySelectorAll('.t-cnt').forEach(el => el.textContent = d.cnt);
-      document.querySelectorAll('.t-lim').forEach(el => el.textContent = d.lim);
-      document.querySelectorAll('.t-out').forEach(el => el.textContent = d.out);
+      const map = {
+        '.t-home': d.home, '.t-rep': d.rep, '.t-fin': d.fin, '.t-ana': d.ana,
+        '.t-newacc': d.newacc, '.t-cnt': d.cnt, '.t-lim': d.lim, '.t-out': d.out,
+        '.t-stmt': d.stmt, '.t-psp': d.psp, '.t-bank': d.bank, '.t-trf': d.trf,
+        '.t-trf-s': d.trfS, '.t-npl': d.npl, '.t-naf': d.naf, '.t-flt': d.flt,
+        '.t-acc': d.acc, '.t-curr': d.curr, '.t-per': d.per, '.t-srch': d.srch,
+        '.t-snew': d.snew, '.t-sbal': d.sbal, '.t-sact': d.sact, '.t-saff': d.saff,
+        '.t-greprep': d.greprep, '.t-fts': d.fts, '.t-more': d.more, '.t-user': d.user, '.t-pass': d.pass
+      };
+      Object.entries(map).forEach(([sel, val]) => {
+        document.querySelectorAll(sel).forEach(el => { el.textContent = val; });
+      });
       document.getElementById('lblUser').textContent = d.user;
       document.getElementById('lblPass').textContent = d.pass;
       document.getElementById('submitBtn').textContent = d.sign;
@@ -337,8 +342,8 @@
       } else if (sec === 'statements') {
         box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">Statements Summary</h3>
           <div class="table-wrap"><table><thead><tr><th>Statement</th><th>Count</th><th>Amount (LBP)</th><th>Amount (USD)</th></tr></thead><tbody>
-          <tr><td>Created Accounts</td><td>${st.accounts.length}</td><td>-</td><td>-</td></tr>
-          <tr><td>Financial Operations</td><td>${st.transactions.length}</td><td>${fmt(st.walletLbp)}</td><td>${fmt(st.walletUsd)}</td></tr>
+          <tr><td>Created Accounts</td><td><span class="num-ltr">${st.accounts.length}</span></td><td>-</td><td>-</td></tr>
+          <tr><td>Financial Operations</td><td><span class="num-ltr">${st.transactions.length}</span></td><td>${fmt(st.walletLbp)}</td><td>${fmt(st.walletUsd)}</td></tr>
           </tbody></table></div>`;
       } else if (sec === 'psp') {
         box.innerHTML = `<h3 style="margin:0 0 10px;font-size:15px;">PSP Financial</h3>
