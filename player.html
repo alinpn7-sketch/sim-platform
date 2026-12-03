@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Portal — Virtual Points Simulation</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #131b33;
+      --card-2: #192444;
+      --text: #eef2ff;
+      --muted: #9fb0d9;
+      --accent: #3b82f6;
+      --accent-2: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover {
+      border-color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+      background: var(--accent);
+    }
+    button.green { background: var(--accent-2); }
+    button.secondary {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    button:hover { opacity: 0.92; }
+    .row-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .row-inline input { margin-bottom: 0; }
+    .balance-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .balance-amount {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      white-space: pre-wrap;
+    }
+    .status-msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+    .status-msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .code-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      color: #93c5fd;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .pill.PENDING { color: #fcd34d; background: rgba(245, 158, 11, 0.18); }
+    .pill.CLAIMED { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Player Simulation Portal</h1>
+        <div class="subtitle">1,000 simulated players (player0001 – player1000) • Virtual points send &amp; claim</div>
+      </div>
+      <div class="nav-links">
+        <a href="/agent">Open Agent Dashboard &rarr;</a>
+      </div>
+    </header>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h2>1. Active Player Session</h2>
+      <label for="activePlayerInput">Enter Player ID (1–1000) or Username (e.g. player0001)</label>
+      <div class="row-inline">
+        <input id="activePlayerInput" type="text" value="player0001" placeholder="player0001 or 1" />
+        <button id="loadPlayerBtn" type="button">Load Player</button>
+      </div>
+
+      <div id="playerSummary" class="balance-box">
+        <div>
+          <div id="playerTitle" style="font-weight: 700; font-size: 1.05rem;">Player 1 (player0001)</div>
+          <div id="playerMeta" class="subtitle" style="margin-top: 2px;">ID: 1</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="subtitle" style="margin: 0 0 2px;">Virtual Balance</div>
+          <div id="playerBalance" class="balance-amount">0.00</div>
+        </div>
+      </div>
+      <div id="sessionMsg" class="status-msg"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>2. Send Points (Generate Claim Code)</h2>
+        <form id="sendForm">
+          <label for="sendAmount">Amount to Send</label>
+          <input id="sendAmount" type="number" step="0.01" min="0.01" placeholder="50.00" required />
+
+          <label for="sendNote">Optional Note</label>
+          <input id="sendNote" type="text" maxlength="200" placeholder="Friendly virtual match bonus" />
+
+          <button type="submit">Create Claim Code</button>
+        </form>
+        <div id="sendMsg" class="status-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>3. Claim Points Using Code</h2>
+        <form id="claimForm">
+          <label for="claimCode">Claim Code</label>
+          <input id="claimCode" type="text" maxlength="32" placeholder="e.g. A7K9M2PX" style="text-transform: uppercase;" required />
+
+          <label for="claimerInput">Claiming Player (ID or Username)</label>
+          <input id="claimerInput" type="text" placeholder="Defaults to active player if left blank" />
+
+          <button class="green" type="submit">Claim Points</button>
+        </form>
+        <div id="claimMsg" class="status-msg"></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Pending Claim Codes Created by Active Player</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Note</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTableBody">
+              <tr><td colspan="4" class="subtitle">No pending codes loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent Transactions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Balance After</th>
+                <th>Ref</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody">
+              <tr><td colspan="4" class="subtitle">No transactions loaded yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const activePlayerInput = document.getElementById('activePlayerInput');
+    const loadPlayerBtn = document.getElementById('loadPlayerBtn');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerMeta = document.getElementById('playerMeta');
+    const playerBalance = document.getElementById('playerBalance');
+    const sessionMsg = document.getElementById('sessionMsg');
+
+    const sendForm = document.getElementById('sendForm');
+    const sendAmount = document.getElementById('sendAmount');
+    const sendNote = document.getElementById('sendNote');
+    const sendMsg = document.getElementById('sendMsg');
+
+    const claimForm = document.getElementById('claimForm');
+    const claimCode = document.getElementById('claimCode');
+    const claimerInput = document.getElementById('claimerInput');
+    const claimMsg = document.getElementById('claimMsg');
+
+    const pendingTableBody = document.getElementById('pendingTableBody');
+    const txTableBody = document.getElementById('txTableBody');
+
+    function showMsg(el, text, isError = false) {
+      el.textContent = text;
+      el.className = 'status-msg ' + (isError ? 'err' : 'ok');
+    }
+
+    function getActiveIdentifier() {
+      return (activePlayerInput.value || 'player0001').trim();
+    }
+
+    async function refreshPlayer() {
+      const identifier = getActiveIdentifier();
+      try {
+        const res = await fetch('/api/player/' + encodeURIComponent(identifier));
+        const data = await res.json();
+        if (!res.ok) {
+          showMsg(sessionMsg, data.error || 'Could not load player.', true);
+          return;
+        }
+
+        const p = data.player;
+        activePlayerInput.value = p.username;
+        playerTitle.textContent = `${p.display_name} (${p.username})`;
+        playerMeta.textContent = `Player ID: ${p.id}`;
+        playerBalance.textContent = p.balance;
+        sessionMsg.className = 'status-msg';
+
+        if (!data.pending_sent_transfers || data.pending_sent_transfers.length === 0) {
+          pendingTableBody.innerHTML = '<tr><td colspan="4" class="subtitle">No pending claim codes.</td></tr>';
+        } else {
+          pendingTableBody.innerHTML = data.pending_sent_transfers.map(tr => `
+            <tr>
+              <td><span class="code-badge">${tr.code}</span></td>
+              <td>${tr.amount}</td>
+              <td><span class="pill ${tr.status}">${tr.status}</span></td>
+              <td>${tr.note ? escapeHtml(tr.note) : '-'}</td>
+            </tr>
+          `).join('');
+        }
+
+        if (!data.transactions || data.transactions.length === 0) {
+          txTableBody.innerHTML = '<tr><td colspan="4" class="subtitle">No transactions yet.</td></tr>';
+        } else {
+          txTableBody.innerHTML = data.transactions.map(tx => `
+            <tr>
+              <td>${escapeHtml(tx.type)}</td>
+              <td>${tx.amount}</td>
+              <td>${tx.balance_after}</td>
+              <td>${tx.reference_code ? escapeHtml(tx.reference_code) : '-'}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {
+        showMsg(sessionMsg, 'Network error loading player: ' + err.message, true);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    sendForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      sendMsg.className = 'status-msg';
+      try {
+        const res = await fetch('/api/transfers/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sender: getActiveIdentifier(),
+            amount: sendAmount.value,
+            note: sendNote.value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMsg(sendMsg, data.error || 'Failed to create claim code.', true);
+          return;
+        }
+        showMsg(
+          sendMsg,
+          `Claim code created: ${data.transfer.code}\nAmount locked: ${data.transfer.amount}\nNew balance: ${data.sender.balance_after}`
+        );
+        claimCode.value = data.transfer.code;
+        sendAmount.value = '';
+        sendNote.value = '';
+        await refreshPlayer();
+      } catch (err) {
+        showMsg(sendMsg, 'Network error: ' + err.message, true);
+      }
+    });
+
+    claimForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      claimMsg.className = 'status-msg';
+      const targetClaimer = (claimerInput.value || getActiveIdentifier()).trim();
+      try {
+        const res = await fetch('/api/transfers/claim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: claimCode.value.trim().toUpperCase(),
+            claimer: targetClaimer
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showMsg(claimMsg, data.error || 'Failed to claim points.', true);
+          return;
+        }
+        showMsg(
+          claimMsg,
+          `Claimed ${data.transfer.amount} points for ${data.claimer.username}!\nNew balance: ${data.claimer.balance_after}`
+        );
+        claimCode.value = '';
+        await refreshPlayer();
+      } catch (err) {
+        showMsg(claimMsg, 'Network error: ' + err.message, true);
+      }
+    });
+
+    loadPlayerBtn.addEventListener('click', refreshPlayer);
+    activePlayerInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') refreshPlayer();
+    });
+
+    refreshPlayer();
+  </script>
+</body>
+</html>
