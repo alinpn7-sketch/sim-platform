@@ -1,454 +1,1489 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Player Portal — Virtual Points Simulation</title>
+  <title>Player Hub - Sports & Casino</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #131b33;
-      --card-2: #192444;
-      --text: #eef2ff;
-      --muted: #9fb0d9;
-      --accent: #3b82f6;
-      --accent-2: #10b981;
-      --warn: #f59e0b;
+      --bg: #070d2d;
+      --surface: #0e1947;
+      --surface-2: #14235e;
+      --topbar: #060b24;
+      --card-blue: #18468f;
+      --card-blue-2: #123670;
+      --accent: #22c55e;
+      --accent-pink: #ec4899;
+      --text: #ffffff;
+      --muted: #b6c2e2;
+      --bd: rgba(255, 255, 255, .14);
       --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
+      --ok: #22c55e;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(180deg, #090d1a 0%, var(--bg) 100%);
-      color: var(--text);
       min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 74px;
     }
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
+
+    bdi, .num-ltr {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
-    header {
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar);
+      border-bottom: 1px solid var(--bd);
+      padding: 9px 12px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      justify-content: space-between;
+      gap: 8px;
     }
-    h1 {
-      margin: 0;
-      font-size: 1.4rem;
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-    .nav-links a {
+
+    .icon-btn {
+      background: var(--surface);
       color: var(--text);
-      text-decoration: none;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .nav-links a:hover {
-      border-color: var(--accent);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
-    }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border: 1px solid var(--bd);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 13px;
       font-weight: 700;
-      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .brand-tag {
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+      color: #111827;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      letter-spacing: .4px;
+      cursor: pointer;
+    }
+
+    .auth-btn {
+      background: var(--card-blue);
       color: #fff;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-btn.primary {
       background: var(--accent);
+      color: #062111;
+      border: none;
     }
-    button.green { background: var(--accent-2); }
-    button.secondary {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+
+    .bal-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
-    button:hover { opacity: 0.92; }
-    .row-inline {
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 10px 10px 18px;
+    }
+
+    .banner {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #3b0764, #1e1b4b 55%, #0f172a);
+      border: 1px solid var(--bd);
+      padding: 16px;
+      margin-bottom: 10px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .banner-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 4px;
+    }
+
+    .banner-sub {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      max-width: 85%;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .3);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--accent-pink);
+      width: 16px;
+      border-radius: 99px;
+    }
+
+    .pill-tabs {
       display: flex;
       gap: 8px;
-      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .row-inline input { margin-bottom: 0; }
-    .balance-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-top: 12px;
+
+    .pill-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      border-color: var(--accent-pink);
+      background: var(--surface-2);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-in {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--bd);
+      background: var(--surface);
+      color: #fff;
+      padding: 0 38px 0 12px;
+      font-size: 13px;
+    }
+
+    .search-ico {
+      position: absolute;
+      inset-inline-end: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 14px 10px;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform .12s, border-color .12s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, .35);
+    }
+
+    .game-badge {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, .14);
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .game-name {
+      font-size: 15px;
+      font-weight: 900;
+      margin-top: 10px;
+    }
+
+    .game-prov {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .prov-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .prov-grid.list-mode {
+      grid-template-columns: 1fr;
+    }
+
+    .prov-card {
+      background: var(--card-blue);
+      border: 1.5px solid #3b82f6;
+      border-radius: 7px;
+      padding: 14px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .prov-card.active {
+      outline: 2px solid var(--accent-pink);
+      background: var(--card-blue-2);
+    }
+
+    .fav-box {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fav-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .fav-btn {
+      width: 100%;
+      background: var(--card-blue);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 7px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sports-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sport-tile {
+      background: var(--card-blue);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .sport-tile.active {
+      background: #15803d;
+      border-color: #4ade80;
+    }
+
+    .sport-cnt {
+      position: absolute;
+      top: 4px;
+      inset-inline-end: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .sport-ico {
+      font-size: 20px;
+      display: block;
+      margin: 4px 0 2px;
+    }
+
+    .sport-lbl {
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .league-item {
+      background: var(--card-blue-2);
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+      padding: 11px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .balance-amount {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: #34d399;
-    }
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      display: none;
-      white-space: pre-wrap;
-    }
-    .status-msg.ok {
-      display: block;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #a7f3d0;
-    }
-    .status-msg.err {
-      display: block;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
-    }
-    .code-badge {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: rgba(59, 130, 246, 0.2);
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      color: #93c5fd;
-      padding: 4px 10px;
-      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 1px;
     }
+
+    .league-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .league-item:last-of-type {
+      border-radius: 0 0 8px 8px;
+      border-bottom: none;
+    }
+
+    .match-box {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+    }
+
+    .match-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bd);
+      font-size: 12px;
+    }
+
+    .match-row:last-child {
+      border-bottom: none;
+    }
+
+    .odd-btn {
+      background: var(--card-blue);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .odd-btn.picked {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    .lbl {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .req {
+      color: #f97316;
+    }
+
+    .ctrl {
+      width: 100%;
+      height: 39px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: var(--card-blue);
+      color: #fff;
+      padding: 0 11px;
+      font-size: 13px;
+    }
+
+    .btn-main {
+      width: 100%;
+      height: 40px;
+      border: none;
+      border-radius: 7px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      z-index: 55;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 88vw;
+      background: var(--surface);
+      z-index: 60;
+      overflow-y: auto;
+      padding: 14px;
+      transition: transform .2s;
+    }
+
+    .drawer-left {
+      inset-inline-start: 0;
+      display: none;
+    }
+
+    .drawer-left.open {
+      display: block;
+    }
+
+    .drawer-right {
+      inset-inline-end: 0;
+      display: none;
+    }
+
+    .drawer-right.open {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      background: var(--card-blue-2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 8px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .sub-list {
+      display: none;
+      padding: 4px 10px 10px;
+    }
+
+    .sub-list.open {
+      display: block;
+    }
+
+    .sub-link {
+      display: block;
+      padding: 8px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .bnav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--topbar);
+      border-top: 1px solid var(--bd);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      position: relative;
+    }
+
+    .bnav-btn.active {
+      color: var(--accent-pink);
+    }
+
+    .badge-red {
+      background: var(--danger);
+      color: #fff;
+      border-radius: 99px;
+      padding: 0 5px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
-      margin-top: 8px;
+      font-size: 12px;
     }
+
     th, td {
-      text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--bd);
+      text-align: start;
+      white-space: nowrap;
     }
-    th { color: var(--muted); font-weight: 600; }
-    .table-wrap { overflow-x: auto; }
-    .pill {
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .pill.PENDING { color: #fcd34d; background: rgba(245, 158, 11, 0.18); }
-    .pill.CLAIMED { color: #6ee7b7; background: rgba(16, 185, 129, 0.18); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Player Simulation Portal</h1>
-        <div class="subtitle">1,000 simulated players (player0001 – player1000) • Virtual points send &amp; claim</div>
-      </div>
-      <div class="nav-links">
-        <a href="/agent">Open Agent Dashboard &rarr;</a>
-      </div>
-    </header>
+  <header class="topbar">
+    <div class="row">
+      <button class="icon-btn" id="btnMenu" type="button">☰</button>
+      <span class="brand-tag" id="brandLogo">PLAYER HUB</span>
+    </div>
+    <div class="row" id="guestBar">
+      <button class="auth-btn" id="btnOpenLogin" type="button">LOGIN</button>
+      <button class="auth-btn primary" id="btnOpenReg" type="button">SIGN UP</button>
+    </div>
+    <div class="row" id="userBar" style="display:none;">
+      <button class="bal-chip" id="btnOpenAccount" type="button">
+        <span>👤</span>
+        <span id="topUserName">player1</span>
+        <span>|</span>
+        <span id="topBalance"><bdi dir="ltr">0.00</bdi></span>
+        <span id="topCurr">LBP</span>
+      </button>
+    </div>
+  </header>
 
-    <div class="card" style="margin-bottom: 16px;">
-      <h2>1. Active Player Session</h2>
-      <label for="activePlayerInput">Enter Player ID (1–1000) or Username (e.g. player0001)</label>
-      <div class="row-inline">
-        <input id="activePlayerInput" type="text" value="player0001" placeholder="player0001 or 1" />
-        <button id="loadPlayerBtn" type="button">Load Player</button>
+  <main class="container">
+    <!-- بانر علوي -->
+    <section class="banner" id="heroBanner">
+      <div class="banner-title" id="bannerTitle">SMALL BET, HUGE WIN</div>
+      <div class="banner-sub" id="bannerSub">Fortune favors the fearless — Sports, Live Casino &amp; Slots</div>
+      <div class="dots">
+        <button class="dot active" data-slide="0" type="button"></button>
+        <button class="dot" data-slide="1" type="button"></button>
+        <button class="dot" data-slide="2" type="button"></button>
+      </div>
+    </section>
+
+    <!-- قسم الكازينو والمزودين -->
+    <section id="viewCasino">
+      <div class="pill-tabs">
+        <button class="pill-btn active" id="tabAllGames" type="button">ALL GAMES</button>
+        <button class="pill-btn" id="tabProducts" type="button">&lt; PRODUCTS</button>
       </div>
 
-      <div id="playerSummary" class="balance-box">
+      <div class="search-box">
+        <input class="search-in" id="searchInput" type="text" placeholder="Enter game name" />
+        <span class="search-ico">🔍</span>
+      </div>
+
+      <div id="gamesBox" class="games-grid"></div>
+      <div id="providersBox" style="display:none;">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+          <span id="provFilterLabel" style="font-size:12px;color:var(--muted);">Select a provider</span>
+          <button class="icon-btn" id="btnToggleProvLayout" type="button">≣</button>
+        </div>
+        <div id="provGrid" class="prov-grid"></div>
+      </div>
+    </section>
+
+    <!-- قسم الرياضة والمباريات -->
+    <section id="viewSports" style="display:none;">
+      <div class="fav-box">
+        <div class="fav-title" id="myTeamsTitle">MY TEAMS</div>
+        <button class="fav-btn" id="btnAddFav" type="button">★ Add Your Favorites</button>
+        <div id="favList" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+      </div>
+
+      <div class="pill-tabs">
+        <button class="pill-btn active" id="tabUpcoming" type="button">Upcoming Matches</button>
+        <button class="pill-btn" id="tabPopular" type="button">Popular Matches</button>
+      </div>
+
+      <div class="sports-row" id="sportsRow"></div>
+      <div id="leaguesList"></div>
+      <div id="matchesBox" class="match-box"></div>
+    </section>
+
+    <!-- قسيمة الرهان (BetSlip) -->
+    <section id="viewSlip" style="display:none;">
+      <div class="panel-card">
+        <h3 style="margin:0 0 10px;" id="slipTitle">BetSlip</h3>
+        <div id="slipItems" style="font-size:12.5px;color:var(--muted);">No selections yet.</div>
+        <div class="field" style="margin-top:12px;">
+          <label class="lbl" id="stakeLbl">Stake Amount</label>
+          <input class="ctrl" id="stakeInput" type="number" value="1000" min="1" />
+        </div>
+        <div style="margin-bottom:12px;font-size:13px;">
+          <span id="estReturnLbl">Estimated Return:</span>
+          <strong id="estReturnVal"><bdi dir="ltr">0.00</bdi></strong>
+        </div>
+        <button class="btn-main" id="btnPlaceBet" type="button">Place Bet</button>
+        <div id="slipMsg" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+    </section>
+
+    <!-- تسجيل الدخول -->
+    <section id="viewLogin" style="display:none;">
+      <div class="panel-card">
+        <h3 style="margin:0 0 12px;">Sign in to your account</h3>
+        <div class="field">
+          <label class="lbl">Username</label>
+          <input class="ctrl" id="loginUser" type="text" placeholder="Username" />
+        </div>
+        <div class="field">
+          <label class="lbl">Password</label>
+          <input class="ctrl" id="loginPass" type="password" placeholder="Password" />
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin-bottom:12px;">
+          <input type="checkbox" id="rememberMe" /> Remember me
+        </label>
+        <button class="btn-main" id="btnSubmitLogin" type="button">LOGIN</button>
+        <div style="margin-top:12px;font-size:12.5px;text-align:center;">
+          Don't have an account?
+          <a href="#" id="linkToReg" style="color:#f472b6;font-weight:800;text-decoration:none;">Registration</a>
+        </div>
+        <div id="loginMsg" style="margin-top:8px;font-size:12px;color:#fca5a5;"></div>
+      </div>
+    </section>
+
+    <!-- التسجيل -->
+    <section id="viewReg" style="display:none;">
+      <div class="panel-card">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          All Inputs with <span class="req">*</span> must be filled
+        </div>
+        <div class="field">
+          <label class="lbl">Username: <span class="req">*</span></label>
+          <input class="ctrl" id="regUser" type="text" />
+        </div>
+        <div class="field">
+          <label class="lbl">Password: <span class="req">*</span></label>
+          <input class="ctrl" id="regPass" type="password" />
+        </div>
+        <div class="field">
+          <label class="lbl">Repeat Password: <span class="req">*</span></label>
+          <input class="ctrl" id="regPass2" type="password" />
+        </div>
+        <div class="field">
+          <label class="lbl">Currency <span class="req">*</span></label>
+          <div class="row" style="gap:14px;">
+            <label><input type="radio" name="regCurr" value="LBP" checked /> LBP</label>
+            <label><input type="radio" name="regCurr" value="USD" /> USD</label>
+            <label><input type="radio" name="regCurr" value="TRY" /> TRY</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl">Email: <span class="req">*</span></label>
+          <input class="ctrl" id="regEmail" type="email" />
+        </div>
+        <button class="btn-main" id="btnSubmitReg" type="button">SIGN UP</button>
+        <div id="regMsg" style="margin-top:8px;font-size:12px;color:#fca5a5;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- طبقة التعتيم والقوائم الجانبية -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="side-drawer drawer-left" id="menuDrawer">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+      <strong>Menu</strong>
+      <button class="icon-btn" id="btnCloseMenu" type="button">✕</button>
+    </div>
+    <button class="menu-item" data-nav="casino" type="button"><span>🃏 Casino</span><span>›</span></button>
+    <button class="menu-item" data-nav="live-casino" type="button"><span>🎥 Live Casino</span><span>›</span></button>
+    <button class="menu-item" data-nav="sports" type="button"><span>⚽ Sport</span><span>›</span></button>
+    <button class="menu-item" id="btnLangToggle" type="button">
+      <span>🌐 Language</span>
+      <span id="langBadge">🇺🇸 EN</span>
+    </button>
+  </aside>
+
+  <aside class="side-drawer drawer-right" id="accountDrawer">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+      <div class="row">
+        <span>👤</span>
         <div>
-          <div id="playerTitle" style="font-weight: 700; font-size: 1.05rem;">Player 1 (player0001)</div>
-          <div id="playerMeta" class="subtitle" style="margin-top: 2px;">ID: 1</div>
-        </div>
-        <div style="text-align: right;">
-          <div class="subtitle" style="margin: 0 0 2px;">Virtual Balance</div>
-          <div id="playerBalance" class="balance-amount">0.00</div>
+          <div id="accDrawerName" style="font-weight:800;font-size:13px;">******</div>
+          <div style="font-size:11px;color:var(--muted);">ID <span id="accDrawerId"><bdi dir="ltr">4071223</bdi></span></div>
         </div>
       </div>
-      <div id="sessionMsg" class="status-msg"></div>
+      <button class="icon-btn" id="btnCloseAccount" type="button">✕</button>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>2. Send Points (Generate Claim Code)</h2>
-        <form id="sendForm">
-          <label for="sendAmount">Amount to Send</label>
-          <input id="sendAmount" type="number" step="0.01" min="0.01" placeholder="50.00" required />
-
-          <label for="sendNote">Optional Note</label>
-          <input id="sendNote" type="text" maxlength="200" placeholder="Friendly virtual match bonus" />
-
-          <button type="submit">Create Claim Code</button>
-        </form>
-        <div id="sendMsg" class="status-msg"></div>
-      </div>
-
-      <div class="card">
-        <h2>3. Claim Points Using Code</h2>
-        <form id="claimForm">
-          <label for="claimCode">Claim Code</label>
-          <input id="claimCode" type="text" maxlength="32" placeholder="e.g. A7K9M2PX" style="text-transform: uppercase;" required />
-
-          <label for="claimerInput">Claiming Player (ID or Username)</label>
-          <input id="claimerInput" type="text" placeholder="Defaults to active player if left blank" />
-
-          <button class="green" type="submit">Claim Points</button>
-        </form>
-        <div id="claimMsg" class="status-msg"></div>
+    <div class="panel-card" style="padding:10px;">
+      <div style="font-size:11.5px;color:var(--muted);">Main Balance:</div>
+      <div class="row" style="justify-content:space-between;margin-top:4px;">
+        <strong style="font-size:15px;"><span id="accDrawerBal"><bdi dir="ltr">0.00</bdi></span> <span id="accDrawerCurr">LBP</span></strong>
+        <button class="icon-btn" id="btnRefreshBal" type="button">↻</button>
       </div>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h2>Pending Claim Codes Created by Active Player</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Code</th>
-                <th>Amount</th>
-                <th>Status</th>
-                <th>Note</th>
-              </tr>
-            </thead>
-            <tbody id="pendingTableBody">
-              <tr><td colspan="4" class="subtitle">No pending codes loaded yet.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>Recent Transactions</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Type</th>
-                <th>Amount</th>
-                <th>Balance After</th>
-                <th>Ref</th>
-              </tr>
-            </thead>
-            <tbody id="txTableBody">
-              <tr><td colspan="4" class="subtitle">No transactions loaded yet.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <button class="menu-item" id="btnToggleMyAcc" type="button"><span>👤 My Account</span><span>⌄</span></button>
+    <div class="sub-list" id="myAccSub">
+      <span class="sub-link" id="openPersonalInfo">Personal Information</span>
+      <span class="sub-link" id="openChangePass">Change Password</span>
+      <span class="sub-link" id="openLoginHistory">Login History</span>
     </div>
-  </div>
 
+    <button class="menu-item" id="btnToggleTx" type="button"><span>⇄ Transactions</span><span>⌄</span></button>
+    <div class="sub-list" id="txSub">
+      <div id="playerTxList" style="font-size:11.5px;color:var(--muted);">No transactions yet.</div>
+    </div>
+
+    <div id="accountSubPanel" class="panel-card" style="display:none;padding:10px;"></div>
+
+    <button class="menu-item" id="btnLogout" type="button" style="background:#7f1d1d;justify-content:center;">
+      ↪ Log Out
+    </button>
+  </aside>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bnav">
+    <button class="bnav-btn" data-bnav="sports" type="button"><span>⚽</span><span>Sport</span></button>
+    <button class="bnav-btn" data-bnav="live" type="button">
+      <span>🏐</span>
+      <span>Live</span>
+      <span class="badge-red"><bdi dir="ltr">198</bdi></span>
+    </button>
+    <button class="bnav-btn active" data-bnav="casino" type="button"><span>🃏</span><span>Casino</span></button>
+    <button class="bnav-btn" data-bnav="slip" type="button">
+      <span>🧾</span>
+      <span>BetSlip</span>
+      <span class="badge-red" id="slipCount"><bdi dir="ltr">0</bdi></span>
+    </button>
+  </nav>
   <script>
-    const activePlayerInput = document.getElementById('activePlayerInput');
-    const loadPlayerBtn = document.getElementById('loadPlayerBtn');
-    const playerTitle = document.getElementById('playerTitle');
-    const playerMeta = document.getElementById('playerMeta');
-    const playerBalance = document.getElementById('playerBalance');
-    const sessionMsg = document.getElementById('sessionMsg');
+    const PLAYER_STORAGE_KEY = 'gamedaddy_player_v1';
 
-    const sendForm = document.getElementById('sendForm');
-    const sendAmount = document.getElementById('sendAmount');
-    const sendNote = document.getElementById('sendNote');
-    const sendMsg = document.getElementById('sendMsg');
+    const SLIDES = [
+      {
+        title: 'SMALL BET, HUGE WIN',
+        sub: 'Fortune favors the fearless — Sports, Live Casino & Slots',
+        bg: 'linear-gradient(125deg, #3b0764, #1e1b4b 55%, #0f172a)'
+      },
+      {
+        title: 'LIVE CASINO LUXURY GAMING',
+        sub: 'Auto Roulette, Baccarat & Live Tables anytime',
+        bg: 'linear-gradient(125deg, #7c2d12, #311042 55%, #090d24)'
+      },
+      {
+        title: 'TOP SPORTS & LIVE ODDS',
+        sub: 'Football, Basketball, Tennis & Volleyball markets',
+        bg: 'linear-gradient(125deg, #064e3b, #172554 55%, #070d2d)'
+      }
+    ];
 
-    const claimForm = document.getElementById('claimForm');
-    const claimCode = document.getElementById('claimCode');
-    const claimerInput = document.getElementById('claimerInput');
-    const claimMsg = document.getElementById('claimMsg');
+    const GAMES = [
+      { id: 'g1', name: 'HOT MUCHACHO', prov: 'Amatic', cat: 'casino', badge: 'HOT', color: '#991b1b' },
+      { id: 'g2', name: '40 HOT BAR', prov: 'EGT', cat: 'casino', badge: 'SLOT', color: '#78350f' },
+      { id: 'g3', name: 'JACKS OR BETTER', prov: 'BGaming', cat: 'casino', badge: 'POKER', color: '#1e3a8a' },
+      { id: 'g4', name: 'AUTO ROULETTE', prov: 'Pragmatic', cat: 'live-casino', badge: 'LIVE', color: '#312e81' },
+      { id: 'g5', name: 'BACCARAT', prov: 'Evolution', cat: 'live-casino', badge: 'VIP', color: '#831843' },
+      { id: 'g6', name: 'LIVE BACCARAT', prov: 'Ezugi', cat: 'live-casino', badge: 'LIVE', color: '#7f1d1d' },
+      { id: 'g7', name: 'GATES OF OLYMPUS', prov: 'Pragmatic', cat: 'casino', badge: 'TOP', color: '#4c1d95' },
+      { id: 'g8', name: 'AVIATOR', prov: 'Spribe', cat: 'casino', badge: 'CRASH', color: '#065f46' }
+    ];
 
-    const pendingTableBody = document.getElementById('pendingTableBody');
-    const txTableBody = document.getElementById('txTableBody');
+    const PROVIDERS = [
+      '7777 Gaming', 'AMATIC', 'BGaming', 'Betsoft', 'BOOMING GAMES',
+      'CT Interactive', 'EGT', 'EVOPLAY', 'EAgaming', 'Endorphina',
+      'GALAXSYS', 'HABANERO', 'Hacksaw', 'InOut', 'KA Gaming',
+      'Macaw', 'NETGAME', 'NOVOMATIC', 'PRAGMATIC', 'POPOK GAMING',
+      'Pascal Gaming', 'RubyPlay', 'Spearhead', 'Spribe', 'Turbo-games'
+    ];
 
-    function showMsg(el, text, isError = false) {
-      el.textContent = text;
-      el.className = 'status-msg ' + (isError ? 'err' : 'ok');
-    }
+    const SPORTS = [
+      { id: 'football', name: 'Football', ico: '⚽', cnt: 1317 },
+      { id: 'basketball', name: 'Basketball', ico: '🏀', cnt: 266 },
+      { id: 'tennis', name: 'Tennis', ico: '🎾', cnt: 83 },
+      { id: 'volleyball', name: 'Volleyball', ico: '🏐', cnt: 47 }
+    ];
 
-    function getActiveIdentifier() {
-      return (activePlayerInput.value || 'player0001').trim();
-    }
+    const LEAGUES = [
+      { id: 'europe', name: 'Europe', flag: '🇪🇺', cnt: 81 },
+      { id: 'world', name: 'World', flag: '🌍', cnt: 37 },
+      { id: 'england', name: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', cnt: 156 },
+      { id: 'spain', name: 'Spain', flag: '🇪🇸', cnt: 107 },
+      { id: 'germany', name: 'Germany', flag: '🇩🇪', cnt: 50 },
+      { id: 'italy', name: 'Italy', flag: '🇮🇹', cnt: 90 },
+      { id: 'france', name: 'France', flag: '🇫🇷', cnt: 44 },
+      { id: 'netherlands', name: 'Netherlands', flag: '🇳🇱', cnt: 40 }
+    ];
 
-    async function refreshPlayer() {
-      const identifier = getActiveIdentifier();
+    const MATCHES = {
+      england: [
+        { id: 'm1', teamA: 'Arsenal', teamB: 'Chelsea', time: 'Today 20:00', popular: true, h: 1.85, d: 3.50, a: 4.10 },
+        { id: 'm2', teamA: 'Liverpool', teamB: 'Man City', time: 'Tomorrow 18:30', popular: true, h: 2.40, d: 3.40, a: 2.80 }
+      ],
+      spain: [
+        { id: 'm3', teamA: 'Real Madrid', teamB: 'Barcelona', time: 'Sun 22:00', popular: true, h: 2.15, d: 3.45, a: 3.20 }
+      ],
+      europe: [
+        { id: 'm4', teamA: 'Inter Milan', teamB: 'Bayern Munich', time: 'Live 64\'', popular: false, h: 2.65, d: 3.25, a: 2.60 }
+      ]
+    };
+
+    const defaultState = () => ({
+      lang: 'en',
+      view: 'casino',
+      casinoTab: 'games',
+      sportsTab: 'upcoming',
+      selectedSport: 'football',
+      selectedLeague: 'england',
+      selectedProvider: '',
+      provListMode: false,
+      slide: 0,
+      user: null,
+      favorites: [],
+      slip: [],
+      loginHistory: [
+        { date: '12/04/2026, 2:15', status: 'Approved', ip: '185.206.200.151' },
+        { date: '12/02/2026, 20:33', status: 'Approved', ip: '185.187.131.165' },
+        { date: '11/27/2026, 23:50', status: 'Approved', ip: '185.76.177.93' }
+      ],
+      txs: []
+    });
+
+    function loadState() {
       try {
-        const res = await fetch('/api/player/' + encodeURIComponent(identifier));
-        const data = await res.json();
-        if (!res.ok) {
-          showMsg(sessionMsg, data.error || 'Could not load player.', true);
-          return;
-        }
-
-        const p = data.player;
-        activePlayerInput.value = p.username;
-        playerTitle.textContent = `${p.display_name} (${p.username})`;
-        playerMeta.textContent = `Player ID: ${p.id}`;
-        playerBalance.textContent = p.balance;
-        sessionMsg.className = 'status-msg';
-
-        if (!data.pending_sent_transfers || data.pending_sent_transfers.length === 0) {
-          pendingTableBody.innerHTML = '<tr><td colspan="4" class="subtitle">No pending claim codes.</td></tr>';
-        } else {
-          pendingTableBody.innerHTML = data.pending_sent_transfers.map(tr => `
-            <tr>
-              <td><span class="code-badge">${tr.code}</span></td>
-              <td>${tr.amount}</td>
-              <td><span class="pill ${tr.status}">${tr.status}</span></td>
-              <td>${tr.note ? escapeHtml(tr.note) : '-'}</td>
-            </tr>
-          `).join('');
-        }
-
-        if (!data.transactions || data.transactions.length === 0) {
-          txTableBody.innerHTML = '<tr><td colspan="4" class="subtitle">No transactions yet.</td></tr>';
-        } else {
-          txTableBody.innerHTML = data.transactions.map(tx => `
-            <tr>
-              <td>${escapeHtml(tx.type)}</td>
-              <td>${tx.amount}</td>
-              <td>${tx.balance_after}</td>
-              <td>${tx.reference_code ? escapeHtml(tx.reference_code) : '-'}</td>
-            </tr>
-          `).join('');
-        }
-      } catch (err) {
-        showMsg(sessionMsg, 'Network error loading player: ' + err.message, true);
+        const raw = localStorage.getItem(PLAYER_STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
       }
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    let state = loadState();
+    let sessionSeconds = 102;
+
+    function saveState() {
+      try {
+        localStorage.setItem(PLAYER_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
     }
 
-    sendForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      sendMsg.className = 'status-msg';
-      try {
-        const res = await fetch('/api/transfers/send', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            sender: getActiveIdentifier(),
-            amount: sendAmount.value,
-            note: sendNote.value
-          })
+    const fmtNum = n =>
+      `<bdi dir="ltr">${Number(n || 0).toLocaleString(state.lang === 'ar' ? 'ar-EG' : 'en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}</bdi>`;
+
+    function applyLangDir() {
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('langBadge').textContent = isAr ? '🇸🇦 AR' : '🇺🇸 EN';
+      document.getElementById('searchInput').placeholder = isAr ? 'ابحث عن اسم لعبة...' : 'Enter game name';
+    }
+
+    function renderAuthBar() {
+      const guestBar = document.getElementById('guestBar');
+      const userBar = document.getElementById('userBar');
+      if (state.user) {
+        guestBar.style.display = 'none';
+        userBar.style.display = 'flex';
+        document.getElementById('topUserName').textContent = state.user.username;
+        document.getElementById('topBalance').innerHTML = fmtNum(state.user.balance);
+        document.getElementById('topCurr').textContent = state.user.currency || 'LBP';
+        document.getElementById('accDrawerName').textContent = state.user.username;
+        document.getElementById('accDrawerId').innerHTML = `<bdi dir="ltr">${state.user.id}</bdi>`;
+        document.getElementById('accDrawerBal').innerHTML = fmtNum(state.user.balance);
+        document.getElementById('accDrawerCurr').textContent = state.user.currency || 'LBP';
+      } else {
+        guestBar.style.display = 'flex';
+        userBar.style.display = 'none';
+      }
+    }
+
+    function renderBanner() {
+      const s = SLIDES[state.slide % SLIDES.length];
+      const banner = document.getElementById('heroBanner');
+      banner.style.background = s.bg;
+      document.getElementById('bannerTitle').textContent = s.title;
+      document.getElementById('bannerSub').textContent = s.sub;
+      document.querySelectorAll('.dot').forEach((d, idx) => {
+        d.classList.toggle('active', idx === state.slide);
+      });
+    }
+
+    function renderCasino() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const gamesBox = document.getElementById('gamesBox');
+      const providersBox = document.getElementById('providersBox');
+
+      document.getElementById('tabAllGames').classList.toggle('active', state.casinoTab === 'games');
+      document.getElementById('tabProducts').classList.toggle('active', state.casinoTab === 'products');
+
+      if (state.casinoTab === 'products') {
+        gamesBox.style.display = 'none';
+        providersBox.style.display = 'block';
+        const grid = document.getElementById('provGrid');
+        grid.classList.toggle('list-mode', state.provListMode);
+        const filteredProvs = PROVIDERS.filter(p => p.toLowerCase().includes(q));
+        grid.innerHTML = filteredProvs.map(p => `
+          <div class="prov-card ${state.selectedProvider === p ? 'active' : ''}" data-prov="${p}">${p}</div>
+        `).join('') || '<div class="subtitle">No providers found.</div>';
+        document.getElementById('provFilterLabel').textContent = state.selectedProvider
+          ? `Provider: ${state.selectedProvider} (click to clear)`
+          : 'Select a provider';
+      } else {
+        providersBox.style.display = 'none';
+        gamesBox.style.display = 'grid';
+        const list = GAMES.filter(g => {
+          const matchCat = state.view === 'live-casino' ? g.cat === 'live-casino' : true;
+          const matchProv = state.selectedProvider ? g.prov.toLowerCase() === state.selectedProvider.toLowerCase() : true;
+          const matchQ = !q || g.name.toLowerCase().includes(q) || g.prov.toLowerCase().includes(q);
+          return matchCat && matchProv && matchQ;
         });
-        const data = await res.json();
-        if (!res.ok) {
-          showMsg(sendMsg, data.error || 'Failed to create claim code.', true);
-          return;
-        }
-        showMsg(
-          sendMsg,
-          `Claim code created: ${data.transfer.code}\nAmount locked: ${data.transfer.amount}\nNew balance: ${data.sender.balance_after}`
-        );
-        claimCode.value = data.transfer.code;
-        sendAmount.value = '';
-        sendNote.value = '';
-        await refreshPlayer();
-      } catch (err) {
-        showMsg(sendMsg, 'Network error: ' + err.message, true);
+        gamesBox.innerHTML = list.map(g => `
+          <div class="game-card" style="background:linear-gradient(150deg, ${g.color}, var(--surface));" data-game="${g.name}">
+            <span class="game-badge">${g.badge}</span>
+            <div>
+              <div class="game-name">${g.name}</div>
+              <div class="game-prov">${g.prov}</div>
+            </div>
+          </div>
+        `).join('') || '<div style="color:var(--muted);font-size:13px;">No games match your filter.</div>';
       }
+    }
+
+     function renderSports() {
+      const sportsRow = document.getElementById('sportsRow');
+      sportsRow.innerHTML = SPORTS.map(s => `
+        <div class="sport-tile ${state.selectedSport === s.id ? 'active' : ''}" data-sport="${s.id}">
+          <span class="sport-cnt"><bdi dir="ltr">${s.cnt}</bdi></span>
+          <span class="sport-ico">${s.ico}</span>
+          <span class="sport-lbl">${s.name}</span>
+        </div>
+      `).join('');
+
+      const leaguesList = document.getElementById('leaguesList');
+      leaguesList.innerHTML = LEAGUES.map(l => `
+        <div class="league-item" data-league="${l.id}">
+          <span>${l.flag} &nbsp; ${l.name}</span>
+          <span><bdi dir="ltr">${l.cnt}</bdi> &nbsp; ⌄</span>
+        </div>
+      `).join('');
+
+      const favBox = document.getElementById('favList');
+      favBox.textContent = state.favorites.length ? state.favorites.join(' • ') : 'No favorite teams yet.';
+
+      const allMatches = Object.values(MATCHES).flat();
+      const pool = MATCHES[state.selectedLeague] || allMatches;
+      const list = state.sportsTab === 'popular' ? pool.filter(m => m.popular) : pool;
+      const finalList = list.length ? list : allMatches;
+
+      const matchesBox = document.getElementById('matchesBox');
+      matchesBox.innerHTML = finalList.map(m => {
+        const k1 = `${m.id}-1`, kx = `${m.id}-X`, k2 = `${m.id}-2`;
+        const p1 = state.slip.some(x => x.key === k1);
+        const px = state.slip.some(x => x.key === kx);
+        const p2 = state.slip.some(x => x.key === k2);
+        return `
+          <div class="match-row">
+            <div>
+              <div style="font-weight:800;">${m.teamA} vs ${m.teamB}</div>
+              <div style="font-size:11px;color:var(--muted);">${m.time}</div>
+            </div>
+            <div class="row">
+              <button class="odd-btn ${p1 ? 'picked' : ''}" data-pick="${k1}" data-match="${m.teamA} - ${m.teamB}" data-sel="1" data-odd="${m.h}" type="button">1 (${m.h})</button>
+              <button class="odd-btn ${px ? 'picked' : ''}" data-pick="${kx}" data-match="${m.teamA} - ${m.teamB}" data-sel="X" data-odd="${m.d}" type="button">X (${m.d})</button>
+              <button class="odd-btn ${p2 ? 'picked' : ''}" data-pick="${k2}" data-match="${m.teamA} - ${m.teamB}" data-sel="2" data-odd="${m.a}" type="button">2 (${m.a})</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSlip() {
+      document.getElementById('slipCount').innerHTML = `<bdi dir="ltr">${state.slip.length}</bdi>`;
+      const box = document.getElementById('slipItems');
+      const stake = Math.max(0, Number(document.getElementById('stakeInput').value || 0));
+
+      if (!state.slip.length) {
+        box.innerHTML = 'No selections yet.';
+        document.getElementById('estReturnVal').innerHTML = fmtNum(0);
+        return;
+      }
+
+      const totalOdd = state.slip.reduce((acc, item) => acc * Number(item.odd || 1), 1);
+      box.innerHTML = state.slip.map((item, i) => `
+        <div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);">
+          <div>
+            <div style="font-weight:800;color:#fff;">${item.match}</div>
+            <div style="font-size:11px;color:#93c5fd;">Pick: ${item.sel} @ <bdi dir="ltr">${item.odd}</bdi></div>
+          </div>
+          <button class="icon-btn" data-remove-slip="${i}" type="button">✕</button>
+        </div>
+      `).join('');
+
+      document.getElementById('estReturnVal').innerHTML = fmtNum(stake * totalOdd);
+    }
+
+    function renderTransactions() {
+      const box = document.getElementById('playerTxList');
+      if (!state.txs.length) {
+        box.innerHTML = 'No transactions yet.';
+        return;
+      }
+      box.innerHTML = state.txs.slice(0, 10).map(t => `
+        <div style="padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08);">
+          <strong style="color:#fff;">${t.type}</strong> • ${fmtNum(t.amount)} ${t.currency || 'LBP'}
+          <div style="font-size:10.5px;color:var(--muted);">${t.date}</div>
+        </div>
+      `).join('');
+    }
+
+    function setView(v) {
+      state.view = v;
+      document.getElementById('viewCasino').style.display = (v === 'casino' || v === 'live-casino') ? 'block' : 'none';
+      document.getElementById('viewSports').style.display = (v === 'sports' || v === 'live') ? 'block' : 'none';
+      document.getElementById('viewSlip').style.display = v === 'slip' ? 'block' : 'none';
+      document.getElementById('viewLogin').style.display = v === 'login' ? 'block' : 'none';
+      document.getElementById('viewReg').style.display = v === 'reg' ? 'block' : 'none';
+
+      document.querySelectorAll('.bnav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.bnav === v || (v === 'live-casino' && b.dataset.bnav === 'casino'));
+      });
+
+      if (v === 'casino' || v === 'live-casino') renderCasino();
+      if (v === 'sports' || v === 'live') renderSports();
+      if (v === 'slip') renderSlip();
+      saveState();
+    }
+
+    function closeDrawers() {
+      document.getElementById('overlay').classList.remove('open');
+      document.getElementById('menuDrawer').classList.remove('open');
+      document.getElementById('accountDrawer').classList.remove('open');
+    }
+
+    function openDrawer(id) {
+      closeDrawers();
+      document.getElementById('overlay').classList.add('open');
+      document.getElementById(id).classList.add('open');
+    }
+
+    function fmtSession(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function showAccountSub(type) {
+      const panel = document.getElementById('accountSubPanel');
+      panel.style.display = 'block';
+      if (type === 'info') {
+        const u = state.user || {};
+        panel.innerHTML = `
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">
+            Edit and keep your registration details up to date.
+          </div>
+          <div style="font-size:12px;margin-bottom:8px;">
+            My Session Time: <strong><bdi dir="ltr">${fmtSession(sessionSeconds)}</bdi></strong>
+          </div>
+          <div class="field">
+            <label class="lbl">First Name</label>
+            <input class="ctrl" id="infFirst" value="${u.firstName || ''}" placeholder="-" />
+          </div>
+          <div class="field">
+            <label class="lbl">Last Name</label>
+            <input class="ctrl" id="infLast" value="${u.lastName || ''}" placeholder="-" />
+          </div>
+          <div class="field">
+            <label class="lbl">Email</label>
+            <input class="ctrl" id="infEmail" value="${u.email || ''}" placeholder="-" />
+          </div>
+          <button class="btn-main" id="btnSaveInfo" type="button">Save Details</button>
+          <div id="infoSavedMsg" style="font-size:11.5px;color:#6ee7b7;margin-top:6px;"></div>
+        `;
+        document.getElementById('btnSaveInfo').onclick = () => {
+          if (!state.user) return;
+          state.user.firstName = document.getElementById('infFirst').value.trim();
+          state.user.lastName = document.getElementById('infLast').value.trim();
+          state.user.email = document.getElementById('infEmail').value.trim();
+          saveState();
+          document.getElementById('infoSavedMsg').textContent = 'Saved.';
+        };
+      } else if (type === 'pass') {
+        panel.innerHTML = `
+          <div class="field">
+            <label class="lbl">New Password</label>
+            <input class="ctrl" id="newPassInp" type="password" />
+          </div>
+          <button class="btn-main" id="btnSavePass" type="button">Update Password</button>
+          <div id="passSavedMsg" style="font-size:11.5px;color:#6ee7b7;margin-top:6px;"></div>
+        `;
+        document.getElementById('btnSavePass').onclick = () => {
+          const val = document.getElementById('newPassInp').value.trim();
+          if (!val || !state.user) return;
+          state.user.password = val;
+          saveState();
+          document.getElementById('passSavedMsg').textContent = 'Password updated.';
+        };
+      } else if (type === 'history') {
+        panel.innerHTML = `
+          <div style="font-weight:800;font-size:12.5px;margin-bottom:6px;">Login History</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Status</th><th>IP Address</th></tr></thead>
+              <tbody>
+                ${state.loginHistory.map(h => `
+                  <tr>
+                    <td><bdi dir="ltr">${h.date}</bdi></td>
+                    <td><span style="color:#4ade80;">● ${h.status}</span></td>
+                    <td><bdi dir="ltr">${h.ip}</bdi></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    // ربط الأحداث
+    document.getElementById('btnMenu').onclick = () => openDrawer('menuDrawer');
+    document.getElementById('btnCloseMenu').onclick = closeDrawers;
+    document.getElementById('btnCloseAccount').onclick = closeDrawers;
+    document.getElementById('overlay').onclick = closeDrawers;
+
+    document.getElementById('brandLogo').onclick = () => setView('casino');
+    document.getElementById('btnOpenLogin').onclick = () => setView('login');
+    document.getElementById('btnOpenReg').onclick = () => setView('reg');
+    document.getElementById('linkToReg').onclick = e => { e.preventDefault(); setView('reg'); };
+    document.getElementById('btnOpenAccount').onclick = () => {
+      renderTransactions();
+      openDrawer('accountDrawer');
+    };
+
+    document.querySelectorAll('#menuDrawer [data-nav]').forEach(btn => {
+      btn.onclick = () => {
+        setView(btn.dataset.nav);
+        closeDrawers();
+      };
     });
 
-    claimForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      claimMsg.className = 'status-msg';
-      const targetClaimer = (claimerInput.value || getActiveIdentifier()).trim();
-      try {
-        const res = await fetch('/api/transfers/claim', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            code: claimCode.value.trim().toUpperCase(),
-            claimer: targetClaimer
-          })
+    document.getElementById('btnLangToggle').onclick = () => {
+      state.lang = state.lang === 'en' ? 'ar' : 'en';
+      applyLangDir();
+      renderAuthBar();
+      renderSlip();
+      renderTransactions();
+      saveState();
+    };
+
+    document.querySelectorAll('.dot').forEach(d => {
+      d.onclick = () => {
+        state.slide = Number(d.dataset.slide || 0);
+        renderBanner();
+      };
+    });
+
+    document.getElementById('tabAllGames').onclick = () => {
+      state.casinoTab = 'games';
+      renderCasino();
+    };
+    document.getElementById('tabProducts').onclick = () => {
+      state.casinoTab = 'products';
+      renderCasino();
+    };
+    document.getElementById('searchInput').oninput = renderCasino;
+    document.getElementById('btnToggleProvLayout').onclick = () => {
+      state.provListMode = !state.provListMode;
+      renderCasino();
+    };
+
+    document.getElementById('provGrid').onclick = e => {
+      const card = e.target.closest('[data-prov]');
+      if (!card) return;
+      const prov = card.dataset.prov;
+      state.selectedProvider = state.selectedProvider === prov ? '' : prov;
+      state.casinoTab = 'games';
+      renderCasino();
+    };
+
+    document.getElementById('gamesBox').onclick = e => {
+      const card = e.target.closest('[data-game]');
+      if (!card) return;
+      alert(`Launching demo game: ${card.dataset.game}`);
+    };
+
+    document.getElementById('btnAddFav').onclick = () => {
+      const team = prompt('Enter favorite team name:');
+      if (!team || !team.trim()) return;
+      state.favorites.push(team.trim());
+      saveState();
+      renderSports();
+    };
+
+    document.getElementById('tabUpcoming').onclick = () => {
+      state.sportsTab = 'upcoming';
+      document.getElementById('tabUpcoming').classList.add('active');
+      document.getElementById('tabPopular').classList.remove('active');
+      renderSports();
+    };
+    document.getElementById('tabPopular').onclick = () => {
+      state.sportsTab = 'popular';
+      document.getElementById('tabPopular').classList.add('active');
+      document.getElementById('tabUpcoming').classList.remove('active');
+      renderSports();
+    };
+
+    document.getElementById('sportsRow').onclick = e => {
+      const tile = e.target.closest('[data-sport]');
+      if (!tile) return;
+      state.selectedSport = tile.dataset.sport;
+      renderSports();
+    };
+
+    document.getElementById('leaguesList').onclick = e => {
+      const item = e.target.closest('[data-league]');
+      if (!item) return;
+      state.selectedLeague = item.dataset.league;
+      renderSports();
+    };
+
+    document.getElementById('matchesBox').onclick = e => {
+      const btn = e.target.closest('[data-pick]');
+      if (!btn) return;
+      const key = btn.dataset.pick;
+      const idx = state.slip.findIndex(x => x.key === key);
+      if (idx >= 0) {
+        state.slip.splice(idx, 1);
+      } else {
+        state.slip.push({
+          key,
+          match: btn.dataset.match,
+          sel: btn.dataset.sel,
+          odd: Number(btn.dataset.odd)
         });
-        const data = await res.json();
-        if (!res.ok) {
-          showMsg(claimMsg, data.error || 'Failed to claim points.', true);
-          return;
-        }
-        showMsg(
-          claimMsg,
-          `Claimed ${data.transfer.amount} points for ${data.claimer.username}!\nNew balance: ${data.claimer.balance_after}`
-        );
-        claimCode.value = '';
-        await refreshPlayer();
-      } catch (err) {
-        showMsg(claimMsg, 'Network error: ' + err.message, true);
       }
+      saveState();
+      renderSports();
+      renderSlip();
+    };
+
+    document.getElementById('slipItems').onclick = e => {
+      const btn = e.target.closest('[data-remove-slip]');
+      if (!btn) return;
+      state.slip.splice(Number(btn.dataset.removeSlip), 1);
+      saveState();
+      renderSports();
+      renderSlip();
+    };
+
+    document.getElementById('stakeInput').oninput = renderSlip;
+
+    document.getElementById('btnPlaceBet').onclick = () => {
+      const msg = document.getElementById('slipMsg');
+      const stake = Number(document.getElementById('stakeInput').value || 0);
+      if (!state.slip.length) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'Add at least one selection first.';
+        return;
+      }
+      if (!state.user) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'Please login first to place a demo bet.';
+        return;
+      }
+      if (stake <= 0 || stake > Number(state.user.balance || 0)) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'Invalid or insufficient balance.';
+        return;
+      }
+      state.user.balance = Number(state.user.balance) - stake;
+      state.txs.unshift({
+        type: 'Bet Placed',
+        amount: stake,
+        currency: state.user.currency || 'LBP',
+        date: new Date().toLocaleString()
+      });
+      state.slip = [];
+      saveState();
+      renderAuthBar();
+      renderSlip();
+      renderTransactions();
+      msg.style.color = '#6ee7b7';
+      msg.textContent = 'Demo bet placed successfully.';
+    };
+
+    document.getElementById('btnSubmitReg').onclick = () => {
+      const u = document.getElementById('regUser').value.trim();
+      const p1 = document.getElementById('regPass').value;
+      const p2 = document.getElementById('regPass2').value;
+      const em = document.getElementById('regEmail').value.trim();
+      const curr = document.querySelector('input[name="regCurr"]:checked')?.value || 'LBP';
+      const msg = document.getElementById('regMsg');
+
+      if (!u || !p1 || !em) {
+        msg.textContent = 'Please fill all required (*) fields.';
+        return;
+      }
+      if (p1 !== p2) {
+        msg.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      state.user = {
+        id: String(Math.floor(1000000 + Math.random() * 9000000)),
+        username: u,
+        password: p1,
+        email: em,
+        currency: curr,
+        balance: curr === 'LBP' ? 500000 : 100
+      };
+      state.loginHistory.unshift({
+        date: new Date().toLocaleString(),
+        status: 'Approved',
+        ip: '127.0.0.1'
+      });
+      msg.style.color = '#6ee7b7';
+      msg.textContent = 'Account created and logged in.';
+      saveState();
+      renderAuthBar();
+      setView('casino');
+    };
+
+    document.getElementById('btnSubmitLogin').onclick = () => {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      const msg = document.getElementById('loginMsg');
+      if (!u || !p) {
+        msg.textContent = 'Enter username and password.';
+        return;
+      }
+      state.user = state.user && state.user.username === u
+        ? state.user
+        : {
+            id: '4071223',
+            username: u,
+            password: p,
+            email: '',
+            currency: 'LBP',
+            balance: 8769
+          };
+      state.loginHistory.unshift({
+        date: new Date().toLocaleString(),
+        status: 'Approved',
+        ip: '127.0.0.1'
+      });
+      msg.textContent = '';
+      saveState();
+      renderAuthBar();
+      setView('casino');
+    };
+
+    document.querySelectorAll('.bnav-btn').forEach(btn => {
+      btn.onclick = () => setView(btn.dataset.bnav);
     });
 
-    loadPlayerBtn.addEventListener('click', refreshPlayer);
-    activePlayerInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') refreshPlayer();
-    });
+    document.getElementById('btnToggleMyAcc').onclick = () => {
+      document.getElementById('myAccSub').classList.toggle('open');
+    };
+    document.getElementById('btnToggleTx').onclick = () => {
+      renderTransactions();
+      document.getElementById('txSub').classList.toggle('open');
+    };
+    document.getElementById('openPersonalInfo').onclick = () => showAccountSub('info');
+    document.getElementById('openChangePass').onclick = () => showAccountSub('pass');
+    document.getElementById('openLoginHistory').onclick = () => showAccountSub('history');
 
-    refreshPlayer();
+    document.getElementById('btnRefreshBal').onclick = renderAuthBar;
+    document.getElementById('btnLogout').onclick = () => {
+      state.user = null;
+      saveState();
+      renderAuthBar();
+      closeDrawers();
+      setView('login');
+    };
+
+    setInterval(() => {
+      if (state.user) sessionSeconds += 1;
+    }, 1000);
+
+    // تشغيل أولي
+    applyLangDir();
+    renderAuthBar();
+    renderBanner();
+    renderCasino();
+    renderSports();
+    renderSlip();
+    renderTransactions();
   </script>
 </body>
 </html>
+   
+  </script>
